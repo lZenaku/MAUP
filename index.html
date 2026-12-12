@@ -230,6 +230,12 @@ details[open] > .pressure-toggle::after { transform: rotate(45deg); }
 .start-time-control { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .start-time-control input { flex: 1 1 160px; }
 .start-time-control button { flex: 0 0 auto; }
+.count-countdown {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 14px;
+  margin-top: 10px; padding: 5px 11px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--alert-info-bg); color: var(--alert-info-text); font-size: 13px; font-weight: 700;
+}
+.count-countdown-time { flex-shrink: 0; font-size: 20px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 
 .form-grid, .form-grid-3, .form-grid-4 { display: grid; gap: 13px 16px; }
 .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -910,7 +916,10 @@ function goStep(n) {
   document.getElementById('btn-prev').style.display = n===0?'none':'';
   document.getElementById('btn-next').style.display = n===6?'none':'';
   if (n===3) renderConteo();
-  else clearTimeout(countIntervalTimer);
+  else {
+    clearTimeout(countIntervalTimer);
+    clearTimeout(countCountdownTimer);
+  }
   if (n===4) renderPresion();
   if (n===5) renderNidos();
   if (n===6) renderExportSummary();
@@ -1030,7 +1039,10 @@ function showPunto(p) {
     +'<button type="button" class="btn btn-primary" onclick="startCountNow(\''+p.id+'\')">Iniciar</button></div></div>'
     +'<div><label for="hf-'+p.id+'">Hora fin</label><input type="time" step="1" id="hf-'+p.id+'" value="'+withTimeSeconds(p.horaFin)+'" '+(isPC?'readonly':'')+' onchange="saveHoraFin(\''+p.id+'\',this.value)"></div>'
     +'</div>'
-    +(isPC?'<div class="alert alert-info" style="margin-top:10px;font-size:12px" id="count-intervals-'+p.id+'" role="status"></div>':'');
+    +(isPC?'<div class="count-countdown" id="count-countdown-'+p.id+'">'
+      +'<span class="count-countdown-phase">Cuenta regresiva</span>'
+      +'<span class="count-countdown-time" role="timer" aria-label="Tiempo restante">--:--</span></div>'
+      +'<div class="alert alert-info" style="margin-top:10px;font-size:12px" id="count-intervals-'+p.id+'" role="status"></div>':'');
   if (mapsUrl) {
     const mapsLink = document.createElement('a');
     mapsLink.className = 'btn btn-outline';
@@ -1076,6 +1088,7 @@ const COUNT_DURATION_MS = COUNT_DURATION_MINUTES * 60_000;
 const COUNT_MIDPOINT_MS = COUNT_DURATION_MS / 2;
 const COUNT_FIRST_GRACE_MS = 50_000;
 let countIntervalTimer;
+let countCountdownTimer;
 
 function resolveCountStart(startTime, now) {
   const [hours, minutes, seconds = 0] = startTime.split(':').map(Number);
@@ -1091,8 +1104,44 @@ function resolveCountStart(startTime, now) {
   return start.getTime();
 }
 
+function renderCountCountdown(pid, start) {
+  const countdown = document.getElementById('count-countdown-'+pid);
+  if (!countdown) return;
+  const phase = countdown.querySelector('.count-countdown-phase');
+  const time = countdown.querySelector('.count-countdown-time');
+
+  function tick() {
+    let label = 'Cuenta regresiva';
+    let display = '--:--';
+    if (start != null) {
+      const elapsed = new Date().getTime() - start;
+      const remaining = elapsed < COUNT_MIDPOINT_MS
+        ? COUNT_MIDPOINT_MS - Math.max(0, elapsed)
+        : Math.max(0, COUNT_DURATION_MS - elapsed);
+      if (elapsed < 0) label = 'Inicio programado';
+      else if (elapsed < COUNT_MIDPOINT_MS) label = 'Primer intervalo · 0–5 min';
+      else if (remaining > 0) label = 'Segundo intervalo · 5–10 min';
+      else label = 'Conteo finalizado';
+
+      const seconds = Math.ceil(remaining / 1000);
+      display = [Math.floor(seconds / 60), seconds % 60]
+        .map(value => String(value).padStart(2, '0')).join(':');
+
+      if (elapsed >= 0 && remaining > 0) {
+        const nextTick = remaining % 1000 || 1000;
+        countCountdownTimer = setTimeout(tick, nextTick);
+      }
+    }
+    if (phase.textContent !== label) phase.textContent = label;
+    if (time.textContent !== display) time.textContent = display;
+  }
+
+  tick();
+}
+
 function refreshCountIntervals(pid) {
   clearTimeout(countIntervalTimer);
+  clearTimeout(countCountdownTimer);
   const status = document.getElementById('count-intervals-'+pid);
   const wrap = document.getElementById('tw-'+pid);
   const p = gp(pid);
@@ -1101,13 +1150,14 @@ function refreshCountIntervals(pid) {
   let firstEnabled = false;
   let secondEnabled = false;
   let nextChange;
+  let start;
   let message = 'Ingresa la hora de inicio para habilitar los intervalos.';
   const now = new Date();
 
   if (p.horaInicio) {
     // Los borradores anteriores guardaban la fecha de la sesión y la hora por separado.
     const savedStart = new Date(gv('fecha') + 'T' + p.horaInicio).getTime();
-    const start = p.countStartAt ?? (Number.isFinite(savedStart) ? savedStart : resolveCountStart(p.horaInicio, now));
+    start = p.countStartAt ?? (Number.isFinite(savedStart) ? savedStart : resolveCountStart(p.horaInicio, now));
     const midpoint = start + COUNT_MIDPOINT_MS;
     const firstClose = midpoint + COUNT_FIRST_GRACE_MS;
     const end = start + COUNT_DURATION_MS;
@@ -1134,6 +1184,7 @@ function refreshCountIntervals(pid) {
     }
   }
 
+  renderCountCountdown(pid, start);
   const intervals = [['first', firstEnabled], ['second', secondEnabled]];
   for (const row of wrap.querySelectorAll('tbody tr')) {
     for (const [interval, enabled] of intervals) {
