@@ -218,6 +218,11 @@ button, input, select, textarea { font: inherit; }
 .card-title::before { content: ""; flex: 0 0 4px; height: 17px; border-radius: 4px; background: var(--primary-mid); }
 .card-title:has(.badge)::before { display: none; }
 .card-title .badge { flex-shrink: 0; }
+.station-card-title { flex-wrap: wrap; }
+.station-link { display: inline-flex; align-items: center; min-height: 32px; margin-inline-start: auto; color: var(--primary); font: 700 13px/1.3 var(--font-ui); letter-spacing: 0; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 540px) {
+  .station-link { flex-basis: 100%; margin-inline-start: 13px; }
+}
 .pressure-toggle { min-height: 44px; margin-bottom: 0; padding: 7px 12px; border-radius: 8px; background: var(--input-readonly); cursor: pointer; list-style: none; }
 .pressure-toggle::-webkit-details-marker { display: none; }
 .pressure-toggle:hover { background: var(--primary-light); }
@@ -622,7 +627,10 @@ input::placeholder { color: var(--muted); opacity: .86; }
     </div>
   </div>
   <div class="card">
-    <div class="card-title">Datos meteorológicos</div>
+    <div class="card-title station-card-title">
+      <span>Datos meteorológicos</span>
+      <a class="station-link" href="meteorologia/" target="_blank" rel="noopener noreferrer">Estación meteorológica EBIU&nbsp;<span aria-hidden="true">↗</span></a>
+    </div>
     <div class="form-grid-3">
       <div><label for="precipitacion">Precipitación (%)</label><input type="number" id="precipitacion" min="0" max="100" placeholder="0" oninput="autosave()"></div>
       <div><label for="nubosidad">Nubosidad (%)</label><input type="number" id="nubosidad" min="0" max="100" placeholder="0" oninput="autosave()"></div>
