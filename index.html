@@ -232,9 +232,9 @@ details[open] > .pressure-toggle { margin-bottom: 14px; }
 details[open] > .pressure-toggle::after { transform: rotate(45deg); }
 .count-card { padding-block: 19px; }
 .count-card input[type="time"] { font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; }
-.start-time-control { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.start-time-control input { flex: 1 1 160px; }
-.start-time-control button { flex: 0 0 auto; }
+:is(.start-time-control, .end-time-control) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+:is(.start-time-control, .end-time-control) input { flex: 1 1 160px; }
+:is(.start-time-control, .end-time-control) button { flex: 0 0 auto; }
 .count-countdown {
   display: flex; align-items: center; justify-content: space-between; gap: 8px 14px;
   margin-top: 10px; padding: 5px 11px; border: 1px solid var(--border); border-radius: 10px;
@@ -266,6 +266,13 @@ input::placeholder { color: var(--muted); opacity: .86; }
 .count-notice strong { display: block; margin-bottom: 5px; font-size: 18px; }
 .count-notice .btn { position: absolute; right: 7px; top: 7px; }
 .count-notice p { font-size: 14px; }
+.transect-finish-dialog { width: min(400px, calc(100% - 32px)); padding: 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--text); box-shadow: 0 10px 36px #0004; }
+.transect-finish-dialog::backdrop { background: #0b211cb0; }
+.transect-finish-dialog h2 { font: 750 20px/1.2 var(--font-heading); }
+.transect-finish-dialog p { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.transect-finish-dialog time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.transect-finish-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.transect-finish-actions button { min-width: 64px; }
 .nest-location { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .nest-location .btn:disabled { opacity: .68; cursor: wait; }
 .nest-location-status:empty { position: absolute; }
@@ -740,6 +747,17 @@ input::placeholder { color: var(--muted); opacity: .86; }
   <button type="button" class="btn btn-outline icon-button" aria-label="Cerrar aviso de conteo" onclick="document.getElementById('count-notice').hidden=true">×</button>
 </aside>
 
+<dialog id="transect-finish-dialog" class="transect-finish-dialog" aria-labelledby="transect-finish-question" aria-describedby="transect-finish-message">
+  <form method="dialog">
+    <h2 id="transect-finish-question">¿Estás seguro de finalizar el transecto?</h2>
+    <p id="transect-finish-message">Se registrarán las <time id="transect-finish-time"></time> como hora de fin.</p>
+    <div class="transect-finish-actions">
+      <button type="submit" class="btn btn-outline" value="no" autofocus>No</button>
+      <button type="submit" class="btn btn-primary" value="yes">Sí</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
 // ══════════ CONSTANTS ══════════
 const RUTAS = [
@@ -1045,7 +1063,10 @@ function showPunto(p) {
     +'<div><label for="hi-'+p.id+'">Hora inicio</label><div class="start-time-control">'
     +'<input type="time" step="1" id="hi-'+p.id+'" value="'+withTimeSeconds(p.horaInicio)+'" onchange="saveHoraInicio(\''+p.id+'\',this.value)">'
     +'<button type="button" class="btn btn-primary" onclick="startCountNow(\''+p.id+'\')">Iniciar</button></div></div>'
-    +'<div><label for="hf-'+p.id+'">Hora fin</label><input type="time" step="1" id="hf-'+p.id+'" value="'+withTimeSeconds(p.horaFin)+'" '+(isPC?'readonly':'')+' onchange="saveHoraFin(\''+p.id+'\',this.value)"></div>'
+    +'<div><label for="hf-'+p.id+'">Hora fin</label>'+(isPC?'':'<div class="end-time-control">')
+    +'<input type="time" step="1" id="hf-'+p.id+'" value="'+withTimeSeconds(p.horaFin)+'" '+(isPC?'readonly':'')+' onchange="saveHoraFin(\''+p.id+'\',this.value)">'
+    +(isPC?'':'<button type="button" class="btn btn-outline" onclick="finishTransectNow(\''+p.id+'\')">Fin</button>')
+    +(isPC?'':'</div>')+'</div>'
     +'</div>'
     +(isPC?'<div class="count-countdown" id="count-countdown-'+p.id+'">'
       +'<span class="count-countdown-phase">Cuenta regresiva</span>'
@@ -1301,6 +1322,25 @@ function startCountNow(pid) {
   if (input) input.value = time;
   document.getElementById('count-notice').hidden = true;
   saveHoraInicio(pid, time);
+}
+
+function finishTransectNow(pid) {
+  const point = gp(pid);
+  const input = document.getElementById('hf-'+pid);
+  const dialog = document.getElementById('transect-finish-dialog');
+  if (point?.tipo !== 'TR' || !input || dialog.open) return;
+
+  const time = formatClockTime(new Date());
+  const timeLabel = document.getElementById('transect-finish-time');
+  timeLabel.dateTime = time;
+  timeLabel.textContent = time;
+  dialog.querySelector('form').onsubmit = event => {
+    if (event.submitter?.value === 'yes' && gp(pid) === point) {
+      input.value = time;
+      saveHoraFin(pid, time);
+    }
+  };
+  dialog.showModal();
 }
 
 function saveHoraInicio(pid, val) {
