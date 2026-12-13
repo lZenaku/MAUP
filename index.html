@@ -164,7 +164,9 @@ button, input, select, textarea { font: inherit; }
   border: 0; border-inline-end: 1px solid var(--border); background: var(--card); color: var(--text);
   box-shadow: 10px 0 36px #0003;
 }
+.app-menu[open] { display: flex; flex-direction: column; }
 .app-menu::backdrop { background: #0b211c9c; }
+.app-menu nav { display: flex; flex: 1; }
 html:has(.app-menu[open]) { overflow: hidden; }
 .app-menu-heading {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -173,8 +175,8 @@ html:has(.app-menu[open]) { overflow: hidden; }
 .app-menu-heading h2 { font: 750 23px/1.2 var(--font-heading); }
 .app-menu-close { min-width: 44px; padding: 3px; font-size: 24px; }
 .app-menu-list {
-  display: grid; gap: 8px; margin: 0; padding: 16px 16px max(16px, env(safe-area-inset-bottom));
-  list-style: none;
+  display: flex; flex: 1; flex-direction: column; gap: 8px;
+  margin: 0; padding: 16px 16px max(16px, env(safe-area-inset-bottom)); list-style: none;
 }
 .app-menu-entry {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -183,6 +185,10 @@ html:has(.app-menu[open]) { overflow: hidden; }
 }
 .app-menu-entry strong { font-weight: 700; }
 .app-menu-entry small { font-size: 11px; font-weight: 650; }
+.app-menu-merlin { margin-block-start: auto; }
+.app-menu-merlin .app-menu-entry { justify-content: start; min-height: 56px; }
+.app-menu-merlin img { flex: none; border-radius: 8px; }
+.app-menu-merlin [aria-hidden] { margin-inline-start: auto; }
 .app-menu-entry:link, .app-menu-entry:visited { background: var(--primary-light); color: var(--primary); text-decoration: none; }
 .app-menu-entry:hover:link, .app-menu-entry:hover:visited { border-color: var(--primary-mid); }
 @media (max-width: 540px) {
@@ -775,9 +781,14 @@ input::placeholder { color: var(--muted); opacity: .86; }
   <nav aria-label="Secciones de MAUP">
     <ul class="app-menu-list">
       <li><a class="app-menu-entry" href="meteorologia/" target="_blank" rel="noopener noreferrer" aria-label="Estación meteorológica EBIU (abre en otra pestaña)">Estación meteorológica EBIU <span aria-hidden="true">↗</span></a></li>
-      <li><a class="app-menu-entry" href="https://merlinbirds.org/" target="_blank" rel="noopener noreferrer">Merlin Bird ID <span aria-hidden="true">↗</span></a></li>
       <li class="app-menu-entry"><strong>Guía de MAUP</strong><small>Próximamente</small></li>
       <li class="app-menu-entry"><strong>Administración</strong><small>Próximamente</small></li>
+      <li class="app-menu-merlin">
+        <a class="app-menu-entry" href="https://merlinbirds.org/" target="_blank" rel="noopener noreferrer">
+          <img src="merlin_app_icon.png" width="36" height="36" alt="">
+          <span>Merlin Bird ID</span><span aria-hidden="true">↗</span>
+        </a>
+      </li>
     </ul>
   </nav>
 </dialog>
