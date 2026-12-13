@@ -156,9 +156,7 @@ button, input, select, textarea { font: inherit; }
 .topbar { background: var(--card); border-bottom: 1px solid var(--border); }
 .topbar-inner, .footer-inner, .section { width: min(100% - 64px, 1250px); margin-inline: auto; }
 .topbar-inner { min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.topbar-leading { display: flex; align-items: center; gap: 12px; }
 .workspace-caption { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 700; }
-.app-menu-toggle { white-space: nowrap; }
 .app-menu-toggle-icon { width: 15px; height: 2px; border-radius: 1px; background: currentColor; box-shadow: 0 -5px, 0 5px; }
 .app-menu {
   position: fixed; inset: 0 auto 0 0; width: min(340px, calc(100% - 36px)); height: 100%;
@@ -190,11 +188,11 @@ html:has(.app-menu[open]) { overflow: hidden; }
 @media (max-width: 540px) {
   .workspace-caption { display: none; }
 }
-.header-actions { display: flex; align-items: center; gap: 10px; }
+.header-actions { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
 .save-state { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 20px; color: var(--muted); }
 .save-dot { width: 8px; height: 8px; border-radius: 50%; background: #27ae60; flex: 0 0 8px; }
 .save-label { font-size: 12px; font-weight: 700; white-space: nowrap; }
-.theme-toggle {
+:is(.theme-toggle, .app-menu-toggle) {
   display: grid;
   width: 42px;
   height: 42px;
@@ -205,7 +203,7 @@ html:has(.app-menu[open]) { overflow: hidden; }
   color: var(--primary);
   cursor: pointer;
 }
-.theme-toggle:hover { background: var(--primary-light); }
+:is(.theme-toggle, .app-menu-toggle):hover { background: var(--primary-light); }
 .theme-toggle span { font-size: 22px; line-height: 1; }
 .theme-toggle .theme-sun, [data-theme="dark"] .theme-toggle .theme-moon { display: none; }
 [data-theme="dark"] .theme-toggle .theme-sun { display: block; }
@@ -642,12 +640,7 @@ input::placeholder { color: var(--muted); opacity: .86; }
   <div class="workspace">
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="topbar-leading">
-          <button type="button" class="btn btn-outline app-menu-toggle" id="app-menu-toggle" aria-controls="app-menu" aria-expanded="false" aria-haspopup="dialog">
-            <span class="app-menu-toggle-icon" aria-hidden="true"></span>Menú
-          </button>
-          <p class="workspace-caption">Formulario de campo</p>
-        </div>
+        <p class="workspace-caption">Formulario de campo</p>
         <div class="header-actions">
           <div class="save-state">
             <span class="save-dot" id="save-dot"></span>
@@ -655,6 +648,9 @@ input::placeholder { color: var(--muted); opacity: .86; }
           </div>
           <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Modo oscuro" aria-pressed="false" title="Modo oscuro / claro">
             <span class="theme-moon" aria-hidden="true">☾</span><span class="theme-sun" aria-hidden="true">☼</span>
+          </button>
+          <button type="button" class="app-menu-toggle" id="app-menu-toggle" aria-label="Abrir menú" aria-controls="app-menu" aria-expanded="false" aria-haspopup="dialog">
+            <span class="app-menu-toggle-icon" aria-hidden="true"></span>
           </button>
         </div>
       </div>
