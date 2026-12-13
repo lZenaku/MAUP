@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600..800&amp;family=DM+Sans:wght@400..750&amp;display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="estacion.css">
-  <script src="estacion.js" defer></script>
+  <script src="estacion.js" type="module"></script>
 </head>
 <body>
   <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -93,29 +93,46 @@
         </div>
       </div>
       <div class="history-card">
-        <div class="history-controls">
-          <label for="metric">Variable
-            <select id="metric"></select>
-          </label>
+        <form id="history-form" class="history-controls">
           <div class="ranges" role="group" aria-label="Período del historial">
             <button type="button" data-days="1" aria-pressed="true">24 h</button>
+            <button type="button" data-days="3" aria-pressed="false">3 días</button>
             <button type="button" data-days="7" aria-pressed="false">7 días</button>
+            <button type="button" data-days="15" aria-pressed="false">15 días</button>
             <button type="button" data-days="30" aria-pressed="false">30 días</button>
           </div>
-        </div>
-        <div class="plot">
-          <div class="plot-empty" id="plot-empty" role="status">
-            <svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>
-            <strong id="empty-title">Aún no hay mediciones</strong>
-            <span id="empty-message">El historial se mostrará aquí cuando lleguen las primeras lecturas.</span>
+          <div class="history-dates">
+            <label for="history-from">Desde
+              <input type="date" id="history-from" required>
+            </label>
+            <label for="history-to">Hasta
+              <input type="date" id="history-to" required>
+            </label>
           </div>
-          <canvas id="plot" role="img" aria-label="Gráfico de mediciones" hidden></canvas>
-        </div>
-        <p class="plot-summary" id="plot-summary" hidden></p>
-        <label class="plot-inspect" id="plot-inspect" hidden>Explorar lecturas
-          <input type="range" id="plot-scrubber" min="0" step="1" value="0">
-          <output id="plot-reading" for="plot-scrubber"></output>
-        </label>
+          <div class="history-actions">
+            <button type="submit" id="history-reload">Recargar</button>
+            <button type="button" id="history-download">Descargar CSV</button>
+          </div>
+        </form>
+        <p class="history-status" id="history-status" role="status">Conexión con ThingsBoard pendiente.</p>
+        <div class="history-grid" id="history-grid"></div>
+        <template id="history-template">
+          <article class="history-metric">
+            <h3></h3>
+            <div class="plot">
+              <div class="plot-empty">
+                <svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>
+                <span>Aún no hay mediciones</span>
+              </div>
+              <canvas role="img" hidden></canvas>
+            </div>
+            <p class="plot-summary" hidden></p>
+            <div class="plot-inspect" hidden>
+              <label>Explorar lecturas <input type="range" min="0" step="1" value="0"></label>
+              <output></output>
+            </div>
+          </article>
+        </template>
       </div>
     </section>
     <noscript><p>Activa JavaScript para consultar el cielo y las lecturas de la estación.</p></noscript>

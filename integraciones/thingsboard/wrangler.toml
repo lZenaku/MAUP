@@ -1,0 +1,7 @@
+name = "ebiu-telemetria"
+main = "worker.mjs"
+compatibility_date = "2026-12-12"
+
+[vars]
+TB_ORIGIN = "https://thingsboard.cloud"
+MAUP_ORIGIN = "https://lzenaku.github.io"
