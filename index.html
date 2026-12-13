@@ -255,6 +255,13 @@ html:has(.app-menu[open]) { overflow: hidden; }
 .card-title::before { content: ""; flex: 0 0 4px; height: 17px; border-radius: 4px; background: var(--primary-mid); }
 .card-title:has(.badge)::before { display: none; }
 .card-title .badge { flex-shrink: 0; }
+.session-weather-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.session-weather-actions button:disabled { opacity: .68; cursor: wait; }
+.session-weather-status { margin-bottom: 12px; color: var(--muted); font-size: 13px; }
+.session-weather-status:empty { margin-bottom: 0; }
+@media (max-width: 540px) {
+  .session-weather-actions button { flex: 1 1 150px; }
+}
 .pressure-toggle { min-height: 44px; margin-bottom: 0; padding: 7px 12px; border-radius: 8px; background: var(--input-readonly); cursor: pointer; list-style: none; }
 .pressure-toggle::-webkit-details-marker { display: none; }
 .pressure-toggle:hover { background: var(--primary-light); }
@@ -670,12 +677,17 @@ input::placeholder { color: var(--muted); opacity: .86; }
   </div>
   <div class="card">
     <div class="card-title">Datos meteorológicos</div>
+    <div class="session-weather-actions" id="session-weather-actions">
+      <button type="button" class="btn btn-outline" onclick="fillSessionWeather(false)">Datos de Open-Meteo</button>
+      <button type="button" class="btn btn-outline" onclick="fillSessionWeather(true)">Datos de estación EBIU</button>
+    </div>
+    <p class="session-weather-status" id="session-weather-status" role="status"></p>
     <div class="form-grid-3">
-      <div><label for="precipitacion">Precipitación (%)</label><input type="number" id="precipitacion" min="0" max="100" placeholder="0" oninput="autosave()"></div>
+      <div><label for="precipitacion">Prob. de precipitación (%)</label><input type="number" id="precipitacion" min="0" max="100" placeholder="0" oninput="autosave()"></div>
       <div><label for="nubosidad">Nubosidad (%)</label><input type="number" id="nubosidad" min="0" max="100" placeholder="0" oninput="autosave()"></div>
-      <div><label for="temperatura">Temperatura (°C)</label><input type="number" id="temperatura" placeholder="18" oninput="autosave()"></div>
-      <div><label for="velviento">Vel. Viento (km/h)</label><input type="number" id="velviento" min="0" placeholder="0" oninput="autosave()"></div>
-      <div><label for="humedad">Humedad (%)</label><input type="number" id="humedad" min="0" max="100" placeholder="60" oninput="autosave()"></div>
+      <div><label for="temperatura">Temperatura (°C)</label><input type="number" step="any" id="temperatura" placeholder="18" oninput="autosave()"></div>
+      <div><label for="velviento">Vel. Viento (km/h)</label><input type="number" step="any" id="velviento" min="0" placeholder="0" oninput="autosave()"></div>
+      <div><label for="humedad">Humedad (%)</label><input type="number" step="any" id="humedad" min="0" max="100" placeholder="60" oninput="autosave()"></div>
       <div><label for="viento">Viento</label>
         <select id="viento" onchange="autosave()">
           <option value="">— Seleccionar —</option>
@@ -897,6 +909,83 @@ function toggleTheme() { state.darkMode = !state.darkMode; applyTheme(); autosav
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', state.darkMode?'dark':'light');
   document.getElementById('theme-toggle').setAttribute('aria-pressed', String(state.darkMode));
+}
+
+// ══════════ METEOROLOGÍA DE LA SESIÓN ══════════
+const SESSION_WEATHER_FIELDS = ['precipitacion', 'nubosidad', 'temperatura', 'humedad', 'velviento'];
+
+async function readSessionOpenMeteo(includeAll, signal) {
+  const current = ['precipitation_probability', 'cloud_cover'];
+  if (includeAll) current.push('temperature_2m', 'relative_humidity_2m', 'wind_speed_10m');
+  const params = new URLSearchParams({
+    latitude: '-16.409', longitude: '-71.537', timezone: 'America/Lima',
+    wind_speed_unit: 'kmh', current: current.join(',')
+  });
+  const response = await fetch('https://api.open-meteo.com/v1/forecast?' + params, {signal});
+  if (!response.ok) throw new Error('Open-Meteo HTTP ' + response.status);
+  const {current: values} = await response.json();
+  return {
+    precipitacion: values.precipitation_probability,
+    nubosidad: values.cloud_cover,
+    ...(includeAll ? {
+      temperatura: values.temperature_2m,
+      humedad: values.relative_humidity_2m,
+      velviento: values.wind_speed_10m
+    } : {})
+  };
+}
+
+async function readSessionStation(signal) {
+  const {station, fetchStation, measurementValue} = await import('./meteorologia/datos-estacion.js');
+  if (!station.endpoint) return null;
+  const {rows} = await fetchStation(null, signal);
+  const values = Object.assign(Object.create(null), ...rows.map(row => row.values));
+  const speed = measurementValue(values, 'windSpeedMs');
+  return {
+    temperatura: measurementValue(values, 'temperatureC'),
+    humedad: measurementValue(values, 'humidityPct'),
+    velviento: speed === null ? null : Number(speed.toFixed(2))
+  };
+}
+
+async function fillSessionWeather(fromStation) {
+  const buttons = [...document.querySelectorAll('#session-weather-actions button')];
+  if (buttons.some(button => button.disabled)) return;
+  for (const button of buttons) button.disabled = true;
+  const status = document.getElementById('session-weather-status');
+  status.textContent = 'Consultando datos meteorológicos…';
+  const fields = SESSION_WEATHER_FIELDS.map(id => document.getElementById(id));
+  const previousValues = fields.map(field => field.value);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    const [forecast, station] = await Promise.allSettled([
+      readSessionOpenMeteo(!fromStation, controller.signal),
+      fromStation ? readSessionStation(controller.signal) : null
+    ]);
+    const values = {...forecast.value, ...station.value};
+    let applied = 0;
+    fields.forEach((field, index) => {
+      const value = values[field.id];
+      if (!Number.isFinite(value) || field.value !== previousValues[index]) return;
+      if ((field.min && value < Number(field.min)) || (field.max && value > Number(field.max))) return;
+      field.value = value;
+      applied++;
+    });
+    if (applied) autosave();
+
+    const messages = [applied === fields.length
+      ? 'Datos cargados desde ' + (fromStation ? 'EBIU y Open-Meteo.' : 'Open-Meteo.')
+      : 'Campos completados: ' + applied + ' de ' + fields.length + '.'];
+    if (forecast.status === 'rejected') messages.push('Open-Meteo no respondió.');
+    if (fromStation && station.status === 'rejected') messages.push('No se pudieron consultar los datos de EBIU.');
+    if (fromStation && station.value === null) messages.push('La estación EBIU aún no está conectada.');
+    status.textContent = messages.join(' ');
+  } finally {
+    clearTimeout(timeout);
+    for (const button of buttons) button.disabled = false;
+  }
 }
 
 // ══════════ AUTOSAVE ══════════
