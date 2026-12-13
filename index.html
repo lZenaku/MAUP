@@ -661,12 +661,12 @@ input::placeholder { color: var(--muted); opacity: .86; }
   <div class="card">
     <div class="card-title">Monitores (máx. 2)</div>
     <div class="form-grid">
-      <div><label for="monitor1">Monitor 1</label><input type="text" id="monitor1" placeholder="Nombre completo" oninput="autosave()"></div>
-      <div><label for="monitor2">Monitor 2 (opcional)</label><input type="text" id="monitor2" placeholder="Nombre completo" oninput="autosave()"></div>
+      <div><label for="monitor1">Monitor 1</label><select id="monitor1" data-monitor oninput="autosave()"><option value="">Selecciona un monitor</option></select></div>
+      <div><label for="monitor2">Monitor 2 (opcional)</label><select id="monitor2" data-monitor oninput="autosave()"><option value="">Sin segundo monitor</option></select></div>
     </div>
   </div>
   <div class="card">
-    <div class="card-title">Equipo de campo (máx. 7)</div>
+    <div class="card-title">Equipo de campo (máx. 8)</div>
     <div id="equipo-list"></div>
     <div class="mt"><button class="btn btn-outline btn-sm" onclick="addEquipo()">+ Agregar integrante</button></div>
   </div>
@@ -760,6 +760,21 @@ input::placeholder { color: var(--muted); opacity: .86; }
 
 <script>
 // ══════════ CONSTANTS ══════════
+const MONITORES_PERMANENTES = [
+  'Alessandra Flores',
+  'Fernando Bedregal',
+  'Gonzalo Cano',
+  'Karen Ripas',
+  'Rafael Montes',
+  'Rodrigo Mena',
+  'Sandro Romero',
+  'Victor Gamarra',
+  'Yaquelyn Ferrandiz',
+  'Yesica Bustamante',
+  'Yuri Peña'
+];
+const MAX_EQUIPO_CAMPO = 8;
+
 const RUTAS = [
   { id:'r1',  label:'Ruta 1 — Campus', zona:'Campus Ingenierías y Biomédicas de la UNSA', tipo:'PC', codLocalidad:'ARE-CAMP-UNSA',
     pc:{ desde:1, hasta:11, prefijo:'ARE-CAM-UNSA-PC-' } },
@@ -879,8 +894,17 @@ function loadSave() {
     const s = JSON.parse(raw);
     state.darkMode = !!s.darkMode;
     applyTheme();
-    if (s.form) Object.entries(s.form).forEach(([k,v]) => { const el=document.getElementById(k); if(el) el.value=v; });
-    if (s.equipo && s.equipo.length) s.equipo.forEach(e => _addEquipoRow(e.id, e.val));
+    if (s.form) Object.entries(s.form).forEach(([k,v]) => {
+      const field = document.getElementById(k);
+      if (!field) return;
+      // Conservar los nombres escritos en borradores anteriores a la lista.
+      if (field.hasAttribute('data-monitor') && v && !Array.from(field.options).some(option => option.value === v)) {
+        field.add(new Option(v, v));
+      }
+      field.value = v;
+    });
+    document.getElementById('equipo-list').replaceChildren();
+    (s.equipo || []).forEach(({val}) => _addEquipoRow(val));
     state.nidos = s.nidos || [];
     if (s.selectedRutaId) {
       const r = RUTAS.find(r=>r.id===s.selectedRutaId);
@@ -956,17 +980,28 @@ function nextStep() { if(state.currentStep<6) goStep(state.currentStep+1); }
 function prevStep() { if(state.currentStep>0) goStep(state.currentStep-1); }
 
 // ══════════ EQUIPO ══════════
-function addEquipo() {
-  if (document.querySelectorAll('[data-eqid]').length >= 7) { alert('Máximo 7 integrantes.'); return; }
-  _eqCounter++;
-  _addEquipoRow('eq'+_eqCounter, '');
+function buildMonitorOptions() {
+  for (const select of document.querySelectorAll('[data-monitor]')) {
+    for (const name of MONITORES_PERMANENTES) select.add(new Option(name, name));
+  }
 }
-function _addEquipoRow(id, val) {
+
+function addEquipo() {
+  if (document.querySelectorAll('[data-eqid]').length >= MAX_EQUIPO_CAMPO) {
+    alert('Máximo '+MAX_EQUIPO_CAMPO+' integrantes.');
+    return;
+  }
+  _addEquipoRow('');
+  autosave();
+}
+function _addEquipoRow(val) {
+  const id = 'eq'+(++_eqCounter);
   const div = document.createElement('div');
   div.id = 'wrap-'+id;
   div.style.cssText = 'display:flex;gap:8px;align-items:center;margin-bottom:8px;';
-  div.innerHTML = '<input type="text" data-eqid="'+id+'" value="'+val+'" placeholder="Nombre del integrante" style="flex:1" oninput="autosave()">'
+  div.innerHTML = '<input type="text" data-eqid="'+id+'" placeholder="Nombre del integrante" style="flex:1" oninput="autosave()">'
     +'<button class="btn btn-danger btn-sm" onclick="removeEquipo(\''+id+'\')">✕</button>';
+  div.querySelector('input').value = val ?? '';
   document.getElementById('equipo-list').appendChild(div);
 }
 function removeEquipo(id) { const el=document.getElementById('wrap-'+id); if(el){ el.remove(); autosave(); } }
@@ -1907,11 +1942,12 @@ function showPreview() {
 }
 
 // ══════════ INIT ══════════
+buildMonitorOptions();
 buildRoutes();
 const restored = loadSave();
 if (!restored) {
   document.getElementById('fecha').value = new Date().toISOString().slice(0,10);
-  _eqCounter=1; _addEquipoRow('eq1','');
+  _addEquipoRow('');
 }
 </script>
 </body>
