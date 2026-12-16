@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 324" font-family="system-ui, sans-serif">
+  <defs>
+    <path id="ave" d="M-13 1Q-6-3 0 1Q7-7 14-4Q8-2 4 5Q0 9-5 5Z"/>
+    <marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="m0 0 10 5-10 5z" fill="#195b43"/>
+    </marker>
+  </defs>
+  <rect width="560" height="324" fill="#f3f5ee"/>
+  <circle cx="171" cy="162" r="128" fill="#e5eee0" stroke="#597860" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="171" cy="162" r="64" fill="#bcd9c3" stroke="#2e7a5c" stroke-width="2"/>
+  <path d="M171 162h128M171 162h64" stroke="#195b43" stroke-width="1.5" marker-end="url(#flecha)"/>
+  <path d="M235 154v16M299 154v16" stroke="#195b43" stroke-width="1.5"/>
+  <circle cx="171" cy="162" r="11" fill="#fffefa" stroke="#195b43" stroke-width="2"/>
+  <circle cx="171" cy="162" r="4" fill="#195b43"/>
+  <g fill="#195b43">
+    <use href="#ave" x="144" y="117"/><use href="#ave" x="104" y="220"/><use href="#ave" x="242" y="94"/>
+  </g>
+  <use href="#ave" x="392" y="76" fill="#946332"/>
+  <g fill="#183a2c" font-weight="750" font-size="17">
+    <text x="218" y="186" text-anchor="middle">25 m</text>
+    <text x="291" y="190" text-anchor="middle">50 m</text>
+    <text x="158" y="205" text-anchor="middle">Observador</text>
+    <text x="333" y="158">Primera banda</text>
+    <text x="333" y="230">Segunda banda</text>
+  </g>
+  <path d="M243 151h80M278 217l45 8" fill="none" stroke="#627f6b" stroke-width="1.5"/>
+  <text x="333" y="107" fill="#744d22" font-size="17" font-weight="750">Asistemático</text>
+</svg>

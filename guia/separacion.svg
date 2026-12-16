@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 234" font-family="system-ui, sans-serif">
+  <rect width="560" height="234" fill="#f3f5ee"/>
+  <path d="M28 74 141 22 374 42 529 19 526 180 400 213 239 187 43 213Z" fill="#e0ecdf"/>
+  <path d="M33 174C153 56 284 182 528 59" fill="none" stroke="#fffefa" stroke-width="16" stroke-linecap="round"/>
+  <path d="M128 124H431L279 62Z" fill="none" stroke="#56776a" stroke-width="2" stroke-dasharray="6 5"/>
+  <g fill="#24634a" stroke="#fffefa" stroke-width="4">
+    <circle cx="128" cy="124" r="12"/><circle cx="431" cy="124" r="12"/><circle cx="279" cy="62" r="12"/>
+  </g>
+  <rect x="237" y="111" width="84" height="27" rx="7" fill="#f3f5ee"/>
+  <g fill="#173f30" text-anchor="middle" font-weight="750" font-size="18">
+    <text x="279" y="130">≥ 50 m</text><text x="128" y="160">PC 1</text><text x="431" y="160">PC 2</text><text x="279" y="39">PC 3</text>
+  </g>
+</svg>

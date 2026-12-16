@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 324" font-family="system-ui, sans-serif">
+  <defs>
+    <path id="ave" d="M-13 1Q-6-3 0 1Q7-7 14-4Q8-2 4 5Q0 9-5 5Z"/>
+    <marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="m0 0 10 5-10 5z" fill="#195b43"/>
+    </marker>
+  </defs>
+  <rect width="560" height="324" fill="#f3f5ee"/>
+  <rect x="39" y="94" width="436" height="147" rx="9" fill="#dbeadc" stroke="#648370" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M41 167h434" stroke="#195b43" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M39 77V52m436 25V52M43 64h428" stroke="#195b43" stroke-width="1.5" fill="none" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <rect x="228" y="47" width="60" height="30" rx="7" fill="#f3f5ee"/>
+  <text x="258" y="68" text-anchor="middle" fill="#195b43" font-size="18" font-weight="760">1 km</text>
+  <path d="M493 94v147m-7-147h14m-14 73h14m-14 74h14" stroke="#557161" stroke-width="1.5"/>
+  <g fill="#183a2c" font-weight="700" font-size="16">
+    <text x="503" y="133">25 m</text><text x="503" y="208">25 m</text>
+    <text x="64" y="123">Dentro de la franja</text><text x="233" y="199">Observador</text>
+  </g>
+  <g fill="#195b43"><use href="#ave" x="329" y="123"/><use href="#ave" x="144" y="211"/></g>
+  <use href="#ave" x="289" y="274" fill="#946332"/>
+  <text x="316" y="279" fill="#744d22" font-size="17" font-weight="750">Asistemático</text>
+  <circle cx="262" cy="167" r="11" fill="#fffefa" stroke="#195b43" stroke-width="2"/>
+  <circle cx="262" cy="167" r="4" fill="#195b43"/>
+  <path d="M284 167h97" stroke="#195b43" stroke-width="2.5" marker-end="url(#flecha)"/>
+</svg>

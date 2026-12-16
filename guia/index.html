@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112c22">
+  <meta name="description" content="Guía de campo del Monitoreo de Aves Urbanas del Perú en Arequipa. Aprende a realizar puntos de conteo, transectos y registros en MAUP.">
+  <title>Guía de MAUP · Monitoreo de aves urbanas en Arequipa</title>
+  <link rel="icon" href="../PAU_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600..800&amp;family=DM+Sans:wght@400..750&amp;display=swap">
+  <link rel="stylesheet" href="guia.css">
+  <script src="../rutas.js" defer></script>
+  <script src="guia.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../"><img src="../logo.webp" alt="" width="42" height="42"><span><strong>MAUP</strong><small>PAU Perú · Arequipa</small></span></a>
+      <div class="header-actions">
+        <button type="button" class="button icon-button" id="theme-toggle" aria-label="Modo oscuro" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" class="icon moon" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5Z"/></svg>
+          <svg viewBox="0 0 24 24" class="icon sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <a class="button" href="../">Volver a MAUP</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="contenido">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Monitoreo de aves urbanas · Arequipa</p>
+        <h1>Guía de MAUP</h1>
+        <p>Consulta los protocolos de campo, prepara tu jornada y aprende a registrar las aves urbanas de Arequipa.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#consulta">Consulta rápida</a>
+          <button class="button print-button" type="button" id="print-guide" hidden>Imprimir o guardar PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-layout">
+      <aside class="guide-sidebar">
+        <details class="guide-index" id="guide-index" open>
+          <summary>Índice de la guía</summary>
+          <nav aria-label="Secciones de la guía">
+            <a href="#consulta">Consulta rápida</a>
+            <a href="#proyecto">El proyecto MAUP</a>
+            <a href="#jornadas">Jornadas y localidades</a>
+            <a href="#metodos">Métodos de monitoreo</a>
+            <a href="#registro">Registro en MAUP</a>
+            <a href="#evaluacion">Evaluación del hábitat</a>
+            <a href="#preparacion">Preparación para el campo</a>
+            <a href="#formacion">Cómo ser monitor</a>
+            <a href="#glosario">Glosario</a>
+            <a href="#fuentes">Fuentes</a>
+          </nav>
+        </details>
+      </aside>
+      <div class="guide-content">
+        <section id="consulta" aria-labelledby="consulta-title">
+          <h2 id="consulta-title">Consulta rápida en campo</h2>
+          <div class="grid three quick-grid">
+            <a class="quick-card" href="#puntos">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+              <span class="quick-title">Puntos de conteo</span>
+              <strong>5 + 5 min</strong>
+              <span>10 min por punto · radios de 25 y 50 m · separación mínima de 50 m.</span>
+            </a>
+            <a class="quick-card" href="#transectos">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M3 7h18M3 12h14m-3-3 3 3-3 3"/></svg>
+              <span class="quick-title">Transectos</span>
+              <strong>1 km</strong>
+              <span>25 m a cada lado del recorrido · franja total de 50 m.</span>
+            </a>
+            <a class="quick-card" href="#jornadas">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg>
+              <span class="quick-title">Jornadas mensuales</span>
+              <strong>Quincena</strong>
+              <span>Sábado · UNSA, 06:30–09:45.<br>Domingo · 05:30 o 06:00–09:00, según coordinación.</span>
+            </a>
+          </div>
+        </section>
+
+        <section id="proyecto" aria-labelledby="proyecto-title">
+          <h2 id="proyecto-title">El proyecto MAUP</h2>
+          <p class="section-intro">El Proyecto Monitoreo de Aves Urbanas del Perú (MAUP) forma parte del Programa de Aves Urbanas del Perú (PAU Perú). El monitoreo a largo plazo comenzó en <strong>2024</strong>. Repetir los censos con el mismo protocolo ayuda a reconocer cambios en las poblaciones de aves y orientar la conservación de las áreas verdes.</p>
+          <div class="grid two">
+            <article class="card"><h3>Qué buscamos</h3>
+              <ul class="clean-list"><li>Seguir las poblaciones de aves urbanas a largo plazo.</li><li>Comparar la riqueza, abundancia y distribución entre hábitats.</li><li>Formar monitores comunitarios y generar evidencia para conservar y gestionar los espacios urbanos.</li></ul>
+            </article>
+            <article class="card"><h3>Ciencia con participación ciudadana</h3>
+              <p>Científicos, aficionados y ciudadanía colaboran con coordinadores, miembros de PAU, entidades municipales y organizaciones locales. La capacitación, los protocolos y el cronograma común permiten comparar los registros.</p>
+              <p>La propuesta metodológica se sometió a autorización del SERFOR.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="jornadas" aria-labelledby="jornadas-title">
+          <h2 id="jornadas-title">Jornadas y localidades</h2>
+          <p class="section-intro">Los censos en Arequipa se realizan por la mañana, durante el fin de semana de la quincena de cada mes.</p>
+          <div class="grid two">
+            <article class="card schedule saturday"><p class="eyebrow">Sábado</p><h3>Campus universitario de la UNSA</h3><p class="hours">06:30 a. m. – 09:45 a. m.</p></article>
+            <article class="card schedule"><p class="eyebrow">Domingo</p><h3>Demás localidades de Arequipa</h3><p class="hours">05:30 a. m. o 06:00 a. m. – 09:00 a. m.</p></article>
+          </div>
+          <p class="notice">Confirma la fecha y el horario de inicio con los coordinadores de cada jornada. Las reprogramaciones se comunican con anticipación.</p>
+          <h3 class="group-heading">Estaciones registradas</h3>
+          <div class="grid two" id="route-guide"></div>
+          <noscript><p>Activa JavaScript para consultar los puntos y mapas. También están disponibles en la <a href="../">ficha de MAUP</a>.</p></noscript>
+          <h3 class="group-heading" id="habitats">Hábitats y métodos</h3>
+          <div class="grid two habitat-grid">
+            <article class="card habitat"><img src="../presion-urbana.webp" alt="" loading="lazy" width="360" height="120"><div><h4>Avenidas y alamedas</h4><p>Infraestructura, tránsito y vegetación urbana.</p><a href="#transectos">Transectos</a></div></article>
+            <article class="card habitat"><img src="../sesion-ave.webp" alt="" loading="lazy" width="360" height="120"><div><h4>Parques y plazas</h4><p>Áreas verdes para recreación y encuentro.</p><a href="#puntos">Puntos de conteo</a></div></article>
+            <article class="card habitat"><img src="../ruta-paisaje.webp" alt="" loading="lazy" width="360" height="120"><div><h4>Bosquecillos y parches de vegetación</h4><p>Vegetación natural o seminatural con menor intervención.</p><a href="#comparacion">Puntos de conteo o transectos</a></div></article>
+            <article class="card habitat"><img src="../monitor-equipo.webp" alt="" loading="lazy" width="360" height="120"><div><h4>Campus universitarios</h4><p>Espacios institucionales con edificios y áreas verdes.</p><a href="#puntos">Puntos de conteo</a></div></article>
+          </div>
+        </section>
+
+        <section id="metodos" aria-labelledby="metodos-title">
+          <h2 id="metodos-title">Métodos de monitoreo</h2>
+          <p class="section-intro">MAUP combina antecedentes de monitoreo de aves urbanas con protocolos estandarizados. Para comparar jornadas, conserva la posición o ruta, las distancias y el tiempo del método.</p>
+          <nav class="method-links" aria-label="Apartados de metodología"><a href="#puntos">Puntos de conteo</a><a href="#transectos">Transectos</a><a href="#comparacion">Comparar métodos</a></nav>
+
+          <article class="card method" id="puntos">
+            <h3>Puntos de conteo de dos bandas</h3>
+            <p>Desde una ubicación fija, registra cada ave según la distancia al observador y el intervalo en el que la detectaste.</p>
+            <div class="method-body">
+              <figure>
+                <img class="diagram" src="punto-conteo.svg" width="560" height="324" alt="Observador al centro de dos anillos. Hay aves dentro de 25 metros, entre 25 y 50 metros y fuera de los 50 metros.">
+                <figcaption>Vista superior · los radios se estiman desde el observador.</figcaption>
+              </figure>
+              <div>
+                <dl class="rule-list">
+                  <div><dt>Primera banda</dt><dd>Hasta 25 m.</dd></div>
+                  <div><dt>Segunda banda</dt><dd>Más de 25 m y hasta 50 m.</dd></div>
+                  <div><dt>Asistemático</dt><dd>Fuera de 50 m o del intervalo del censo.</dd></div>
+                </dl>
+                <div class="time-strip" aria-label="Intervalos de conteo"><span>0–5 min</span><span>5–10 min</span></div>
+              </div>
+            </div>
+            <details class="disclosure" open><summary>Procedimiento de campo</summary>
+              <ol><li>Ubícate en el punto asignado y registra la hora de inicio.</li><li>Observa y escucha desde el punto. Identifica las especies y cuenta los individuos.</li><li>Registra cada detección en su banda y en el intervalo de 0–5 o 5–10 minutos.</li><li>Al completar los 10 minutos, cierra el conteo y trasládate al siguiente punto establecido.</li></ol>
+              <p>Usa el movimiento, la dirección del vuelo o la ubicación del canto para reconocer individuos ya registrados. Si el mismo individuo cambia de banda, conserva su primera detección.</p>
+            </details>
+            <details class="disclosure"><summary>Distribución de puntos en un parque o campus</summary>
+              <figure><img class="diagram layout-diagram" src="separacion.svg" width="560" height="234" alt="Tres puntos de ejemplo en un espacio verde. Dos puntos vecinos están separados al menos 50 metros."><figcaption>Separación mínima de 50 m entre puntos de conteo. Esquema ilustrativo.</figcaption></figure>
+            </details>
+          </article>
+
+          <article class="card method" id="transectos">
+            <h3>Transectos</h3>
+            <p>Recorre el trazado previamente establecido. Estima la distancia perpendicular a la línea del recorrido para decidir si el ave queda dentro de la franja.</p>
+            <div class="method-body">
+              <figure><img class="diagram" src="transecto.svg" width="560" height="324" alt="Recorrido de un kilómetro con observador en movimiento, franja sistemática de 25 metros a cada lado y ave asistemática fuera de la franja."><figcaption>Vista superior · los 25 m se miden a cada lado del trazado.</figcaption></figure>
+              <dl class="rule-list"><div><dt>Longitud</dt><dd>1 km.</dd></div><div><dt>Franja sistemática</dt><dd>Hasta 25 m a izquierda y derecha. Ancho total de 50 m.</dd></div><div><dt>Asistemático</dt><dd>Fuera de esa franja de observación.</dd></div></dl>
+            </div>
+            <details class="disclosure" open><summary>Procedimiento de campo</summary>
+              <ol><li>Ubícate en el inicio del recorrido y registra la hora.</li><li>Recorre la ruta establecida e identifica aves por vista u oído.</li><li>Registra la especie y el número de individuos. Distingue las detecciones dentro y fuera de la franja.</li><li>Registra la hora de fin al completar el recorrido.</li></ol>
+              <p>Usa el campo <strong>Asistemático</strong> para las detecciones a más de 25 m del recorrido.</p>
+            </details>
+          </article>
+
+          <h3 class="group-heading" id="comparacion">Comparación de métodos</h3>
+          <table class="compare">
+            <thead><tr><th scope="col">Característica</th><th scope="col">Puntos de conteo</th><th scope="col">Transectos</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Observador</th><td>En un punto fijo.</td><td>En desplazamiento.</td></tr>
+              <tr><th scope="row">Distancia</th><td>Radios de 25 y 50 m.</td><td>25 m por lado.</td></tr>
+              <tr><th scope="row">Tiempo</th><td>10 min por punto, en dos intervalos.</td><td>Según el recorrido y el protocolo.</td></tr>
+              <tr><th scope="row">Longitud</th><td>Observación desde el punto.</td><td>1 km.</td></tr>
+              <tr><th scope="row">Hábitats</th><td>Parques, plazas y campus.</td><td>Avenidas y alamedas.</td></tr>
+              <tr><th scope="row">Asistemático</th><td>Fuera de 50 m o del tiempo del censo.</td><td>Fuera de la franja.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="registro" aria-labelledby="registro-title">
+          <h2 id="registro-title">Registro en MAUP</h2>
+          <p class="section-intro">Completa la ficha para que cada detección conserve su contexto. Usa los campos del formulario que correspondan a la jornada.</p>
+          <ol class="workflow">
+            <li><h3>Prepara la sesión</h3><p>Registra fecha, monitor y equipo. Elige la ruta y verifica la localidad, hábitat, tipo de censo y código de punto o transecto. En <strong>Sesión</strong> puedes completar nubosidad, probabilidad de precipitación, temperatura, humedad y velocidad del viento con Open-Meteo o EBIU, cuando esté conectada. La categoría del viento se elige manualmente.</p></li>
+            <li><h3>Registra el conteo</h3><p>Pulsa <strong>Iniciar</strong> o introduce la hora. En puntos de conteo la app avisa a los 5 y 10 minutos. En transectos pulsa <strong>Fin</strong> y confirma al terminar el recorrido.</p>
+              <p>Por cada detección registra especie, individuos, identificación visual o auditiva, distancia y banda. Para puntos, elige también el intervalo. Añade comportamiento, altura de forrajeo y registros asistemáticos cuando corresponda. Anota las observaciones complementarias en la ficha que use tu equipo.</p>
+            </li>
+            <li><h3>Revisa y exporta</h3><p>En celular, <strong>Listo</strong> pliega el avistamiento y abre el siguiente. En computadora usa <strong>+ Agregar avistamiento</strong>. El resumen y el Excel incluyen los registros con especie seleccionada, incluso si quedaron abiertos.</p><p>Completa <strong>Presión</strong> y <strong>Nidos</strong> cuando corresponda y revisa la vista previa antes de descargar el Excel.</p></li>
+          </ol>
+          <a class="button primary" href="../" target="_blank" rel="noopener noreferrer">Abrir ficha de MAUP</a>
+        </section>
+
+        <section id="evaluacion" aria-labelledby="evaluacion-title">
+          <h2 id="evaluacion-title">Evaluación del hábitat</h2>
+          <p class="section-intro">Caracterizar el entorno ayuda a relacionar la presencia de aves con la vegetación y las perturbaciones, identificar sitios importantes y orientar el manejo de los espacios urbanos.</p>
+          <div class="stack">
+            <details class="disclosure"><summary>Vegetación</summary><p>Cobertura, composición y número de especies vegetales, dominancia, cobertura del dosel y del suelo, y proximidad a áreas boscosas.</p></details>
+            <details class="disclosure"><summary>Disponibilidad de agua</summary><p>Fuentes naturales y artificiales y proximidad a ellas.</p></details>
+            <details class="disclosure"><summary>Estructuras bióticas y abióticas</summary><p>Formaciones rocosas, pendientes, edificaciones y otras estructuras del entorno.</p></details>
+            <details class="disclosure"><summary>Microclima</summary><p>Temperatura, humedad, precipitación y viento.</p></details>
+            <details class="disclosure"><summary>Características geográficas</summary><p>Altitud, latitud y longitud documentadas para el sitio.</p></details>
+          </div>
+          <p class="note">El material de capacitación cita a Bibby et al. (2000) como antecedente de esta caracterización.</p>
+        </section>
+
+        <section id="preparacion" aria-labelledby="preparacion-title">
+          <h2 id="preparacion-title">Preparación para el campo</h2>
+          <div class="grid three">
+            <article class="card"><h3>Antes</h3><p>Revisa la localidad, los puntos asignados y las especies frecuentes. Confirma dónde y a qué hora se reúne el equipo. Prepara tu material y la ficha.</p></article>
+            <article class="card"><h3>Durante</h3><p>Trabaja en silencio. Evita movimientos bruscos y reclamos sonoros para respetar el comportamiento de las aves. Respeta tiempos y distancias, registra en orden y evita contar dos veces al mismo individuo. Consulta las identificaciones dudosas con el equipo y sigue las indicaciones de los coordinadores.</p></article>
+            <article class="card"><h3>Después</h3><p>Revisa los datos y posibles duplicados. Completa notas pendientes, comunica los registros dudosos y entrega la ficha por el canal acordado.</p></article>
+          </div>
+          <div class="card checklist">
+            <div class="list-heading"><h3>Lista de materiales recomendados</h3><button class="button" type="button" id="clear-checklist" hidden>Reiniciar lista</button></div>
+            <div class="materials" id="materials">
+              <label><input type="checkbox" value="binoculares"> Binoculares</label>
+              <label><input type="checkbox" value="ficha"> Ficha física o digital</label>
+              <label><input type="checkbox" value="lapiz"> Lápiz o lapicero</label>
+              <label><input type="checkbox" value="reloj"> Reloj o cronómetro</label>
+              <label><input type="checkbox" value="celular"> Teléfono con batería</label>
+              <label><input type="checkbox" value="guia"> Guía de identificación</label>
+              <label><input type="checkbox" value="camara"> Cámara (opcional)</label>
+              <label><input type="checkbox" value="gorra"> Gorra o sombrero</label>
+              <label><input type="checkbox" value="protector"> Protector solar</label>
+              <label><input type="checkbox" value="agua"> Agua</label>
+              <label><input type="checkbox" value="ropa"> Ropa y calzado adecuados</label>
+            </div>
+          </div>
+        </section>
+
+        <section id="formacion" aria-labelledby="formacion-title">
+          <h2 id="formacion-title">Cómo ser monitor MAUP</h2>
+          <p class="section-intro">Coordina con el equipo local el acceso al registro y a los materiales de capacitación.</p>
+          <ol class="workflow training">
+            <li>Registrarte en el proyecto.</li><li>Completar el primer cuestionario.</li><li>Ver el video de introducción al proyecto.</li><li>Ver el video de metodología.</li><li>Aprobar la evaluación en línea con al menos <strong>85 %</strong> del puntaje.</li><li>Completar al menos <strong>dos entrenamientos presenciales</strong>.</li>
+          </ol>
+        </section>
+
+        <section id="glosario" aria-labelledby="glosario-title">
+          <h2 id="glosario-title">Glosario</h2>
+          <div class="search-box" id="glossary-search" hidden><label for="glossary-filter">Buscar un término</label><input id="glossary-filter" type="search" placeholder="Por ejemplo, dosel"></div>
+          <dl class="glossary" id="glossary">
+            <div><dt>Abundancia</dt><dd>Número de individuos registrados.</dd></div>
+            <div><dt>Avifauna</dt><dd>Conjunto de especies de aves de un ambiente o región.</dd></div>
+            <div><dt>Censo</dt><dd>Registro organizado de los individuos detectados durante una evaluación.</dd></div>
+            <div><dt>Ciencia ciudadana</dt><dd>Participación de la ciudadanía en actividades de investigación científica.</dd></div>
+            <div><dt>Distribución</dt><dd>Forma en que las especies se reparten en el espacio.</dd></div>
+            <div><dt>Dosel</dt><dd>Estrato superior formado por las copas de los árboles.</dd></div>
+            <div><dt>Estación de monitoreo</dt><dd>Localidad establecida para evaluaciones periódicas.</dd></div>
+            <div><dt>Forrajeo</dt><dd>Actividad de búsqueda y obtención de alimento.</dd></div>
+            <div><dt>Hábitat</dt><dd>Ambiente que proporciona las condiciones necesarias para las actividades de una especie.</dd></div>
+            <div><dt>Punto de conteo</dt><dd>Ubicación fija desde la que se registran las aves.</dd></div>
+            <div><dt>Registro asistemático</dt><dd>Detección fuera de las condiciones del censo sistemático.</dd></div>
+            <div><dt>Registro sistemático</dt><dd>Detección dentro de las condiciones espaciales y temporales del protocolo.</dd></div>
+            <div><dt>Riqueza</dt><dd>Número de especies diferentes registradas.</dd></div>
+            <div><dt>Transecto</dt><dd>Recorrido establecido para registrar aves dentro de una franja de observación.</dd></div>
+          </dl>
+          <p id="glossary-empty" class="note" role="status" hidden>Sin coincidencias.</p>
+        </section>
+
+        <section id="fuentes" aria-labelledby="fuentes-title">
+          <h2 id="fuentes-title">Fuentes y capacitación</h2>
+          <div class="card sources">
+            <p><strong>Metodología.</strong> Material de capacitación del PAU Perú para el Proyecto MAUP, incluidos los esquemas de referencia. La capacitación menciona como antecedentes el programa de monitoreo de aves urbanas de la Municipalidad Metropolitana de Lima (2019–2021), PROALAS y Bibby et al. (2000) para la evaluación del hábitat.</p>
+            <p><strong>Organización local.</strong> Horarios y distribución de jornadas del equipo MAUP de Arequipa. Las rutas y enlaces de mapas se consultan desde el mismo listado que usa el formulario.</p>
+            <p><strong>Recomendaciones complementarias.</strong> La lista de materiales y las pautas de preparación sirven como apoyo para el trabajo en campo.</p>
+            <ul class="clean-list">
+              <li><a href="https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/8.%20Programa%20monitoreo%20de%20FS%20urbana_Priscila%20Pellissier_CORBIDI.pdf">Presentación del Programa de Aves Urbanas del Perú (SINIA)</a></li>
+              <li><a href="https://biodiversidad.gob.mx/especies/aves-de-mexico/identificacion">Manual ilustrado para el monitoreo de aves silvestres (PROALAS)</a></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell"><span>PAU Perú · MAUP Arequipa</span><a href="#inicio">Volver arriba</a></div></footer>
+</body>
+</html>

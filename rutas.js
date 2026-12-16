@@ -1,0 +1,25 @@
+const RUTAS = [
+  { id:'r1',  label:'Ruta 1 — Campus', nombre:'Campus universitario de la UNSA', zona:'Campus Ingenierías y Biomédicas de la UNSA', tipo:'PC', codLocalidad:'ARE-CAMP-UNSA',
+    pc:{ desde:1, hasta:11, prefijo:'ARE-CAM-UNSA-PC-' } },
+  { id:'r2',  label:'Ruta 2 — Vallecito', zona:'Monte Ribereño y Avenida', tipo:'PC', codLocalidad:'ARE-VAL',
+    pc:{ desde:10, hasta:1, prefijo:'ARE-VAL-PC-', maps:{
+      'pc-10':'https://maps.app.goo.gl/K3uSRSf5mANjtj8V7',
+      'pc-9':'https://maps.app.goo.gl/MbKbLA6cx1CeXNeX7',
+      'pc-8':'https://maps.app.goo.gl/pB5Yx1mGdorgB85e9',
+      'pc-7':'https://maps.app.goo.gl/x4ybWf6PhHsBxBgg8',
+      'pc-6':'https://maps.app.goo.gl/YPedZr1W6nkXaQee7',
+      'pc-5':'https://maps.app.goo.gl/qgWJEzw1Q1CjHUor7',
+      'pc-4':'https://maps.app.goo.gl/4KzEHGXnwimUbXpY9',
+      'pc-3':'https://maps.app.goo.gl/3RCHsgbDjxeVFgDA9',
+      'pc-2':'https://maps.app.goo.gl/2p8gt77vsQQuxmVj9',
+      'pc-1':'https://maps.app.goo.gl/yzo983cJZGyZ1XLt6'
+    } } },
+  { id:'r3a', label:'Ruta 3 — Av. Ejército', zona:'Avenida', tipo:'TR', codLocalidad:'ARE-AVE',
+    transecto:{ codigo:'ARE-AVE-T1' } },
+  { id:'r3b', label:'Ruta 3 — P. Selva Alegre', nombre:'Parque Selva Alegre', zona:'Parque', tipo:'PC', codLocalidad:'ARE-SEL',
+    pc:{ desde:1, hasta:8, prefijo:'ARE-SEL-PC-' } },
+  { id:'r4a', label:'Ruta 4 — Av. Goyeneche', localidad:'Av. Goyeneche', zona:'Avenida', tipo:'TR', codLocalidad:'ARE-AVG',
+    transecto:{ codigo:'ARE-AVG-T1', maps:'https://maps.app.goo.gl/q4dNy5S9PZ9dAzHv9' } },
+  { id:'r4b', label:'Ruta 4 — Plaza de Armas', zona:'Plaza', tipo:'PC', codLocalidad:'ARE-PLA',
+    pc:{ desde:1, hasta:1, prefijo:'ARE-PLA-PC-' } },
+];
