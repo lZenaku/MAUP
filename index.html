@@ -787,8 +787,8 @@ input::placeholder { color: var(--muted); opacity: .86; }
   </div>
   <nav aria-label="Secciones de MAUP">
     <ul class="app-menu-list">
-      <li><a class="app-menu-entry" href="meteorologia/" target="_blank" rel="noopener noreferrer" aria-label="Estación meteorológica EBIU (abre en otra pestaña)">Estación meteorológica EBIU <span aria-hidden="true">↗</span></a></li>
-      <li><a class="app-menu-entry" href="guia/" target="_blank" rel="noopener noreferrer">Guía de MAUP <span aria-hidden="true">↗</span></a></li>
+      <li><a class="app-menu-entry" href="meteorologia/">Estación meteorológica EBIU <span aria-hidden="true">→</span></a></li>
+      <li><a class="app-menu-entry" href="guia/">Guía de MAUP <span aria-hidden="true">→</span></a></li>
       <li class="app-menu-entry"><strong>Administración</strong><small>Próximamente</small></li>
       <li class="app-menu-merlin">
         <a class="app-menu-entry" href="https://merlinbirds.org/" target="_blank" rel="noopener noreferrer">
@@ -974,6 +974,8 @@ function _setSaveUI(s) {
   else { dot.style.background='#e74c3c'; lbl.textContent='Error'; }
 }
 function _doSave() {
+  clearTimeout(_saveTimer);
+  _saveTimer = null;
   try {
     const equipo = [];
     document.querySelectorAll('[data-eqid]').forEach(inp => equipo.push({ id:inp.dataset.eqid, val:inp.value }));
@@ -1080,6 +1082,7 @@ function initAppMenu() {
   });
   menu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
+      if (link.origin === window.location.origin && _saveTimer !== null) _doSave();
       menu.close();
       restoreMenuToggle();
     });
