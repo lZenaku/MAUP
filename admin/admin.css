@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --canvas: #0e1d1a;
-  --panel: #142923;
+  --glass-edge: rgb(220 241 236 / 34%);
   --text: #f1f5ef;
   --muted: #bccec4;
   --line: #426057;
@@ -17,18 +17,25 @@ body, figure, h1, h2, p { margin: 0; }
 body { color: var(--text); background: var(--canvas); }
 
 .admin-layout {
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 47%);
   min-height: 100vh;
   min-height: 100svh;
 }
 
-.backdrop { position: relative; display: grid; align-items: end; isolation: isolate; background: #1a3544; }
-.backdrop img { position: absolute; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 34% center; }
-.backdrop::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, #071714bd, transparent 37%), linear-gradient(90deg, transparent 72%, #0e1d1a45); }
+.backdrop { position: fixed; inset: 0; z-index: -1; background: #1a3544; }
+.backdrop img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 32% 54%; }
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 42%, rgb(6 19 19 / 40%)), linear-gradient(0deg, rgb(6 17 17 / 62%), transparent 36%);
+}
 .backdrop figcaption {
-  justify-self: start;
-  margin: clamp(16px, 3vw, 40px);
+  position: absolute;
+  z-index: 1;
+  inset: auto auto clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px);
   padding: 5px 11px;
   border: 1px solid #dcece64a;
   border-radius: 7px;
@@ -38,20 +45,40 @@ body { color: var(--text); background: var(--canvas); }
 }
 
 .workspace {
+  grid-column: 2;
   display: grid;
   grid-template-rows: auto 1fr;
   min-width: 0;
   padding: clamp(20px, 4vw, 56px);
-  background: radial-gradient(ellipse at 90% 0, #254239 0%, transparent 65%), var(--canvas);
 }
 
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.back-link { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--muted); font-weight: 650; font-size: 14px; text-decoration: none; }
-.back-link:hover { color: var(--text); }
-.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--text); font-size: 14px; letter-spacing: .08em; font-weight: 800; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.back-link, .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 10px;
+  background: rgb(9 23 23 / 73%);
+  color: var(--text);
+  font-size: 14px;
+}
+.back-link { font-weight: 650; text-decoration: none; }
+.back-link:hover { background: rgb(30 57 50 / 87%); }
+.brand { letter-spacing: .08em; font-weight: 800; }
 .brand img { padding: 3px; border-radius: 8px; background: #fffefa; object-fit: contain; }
 .content { align-self: center; width: min(100%, 440px); margin-inline: auto; padding-block: 28px 20px; }
-.panel { padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line); border-radius: 20px; background: #142923eb; box-shadow: 0 18px 50px #06181266; }
+.panel {
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--glass-edge);
+  border-radius: 20px;
+  background: linear-gradient(150deg, rgb(30 55 49 / 68%), rgb(10 24 22 / 78%));
+  -webkit-backdrop-filter: blur(14px) saturate(112%);
+  backdrop-filter: blur(14px) saturate(112%);
+  box-shadow: inset 0 1px 0 rgb(227 255 245 / 16%), 0 18px 54px rgb(4 14 14 / 55%);
+}
 h1 { margin-bottom: 8px; font-size: clamp(29px, 4vw, 42px); line-height: 1.1; letter-spacing: -.035em; }
 h2 { margin-bottom: 14px; font-size: 18px; }
 .intro { margin-bottom: 22px; color: var(--muted); font-size: 15px; }
@@ -80,12 +107,12 @@ button:disabled { opacity: .66; cursor: default; }
 .loading progress { width: min(100%, 200px); height: 8px; margin-top: 6px; accent-color: var(--accent); }
 
 @media (max-width: 760px) {
-  .admin-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  .backdrop { min-height: clamp(168px, 42vw, 275px); }
-  .backdrop img { object-position: 30% 60%; }
-  .backdrop figcaption { margin: 12px; }
-  .workspace { padding: 12px 16px 18px; }
-  .content { align-self: start; padding-block: 15px 0; }
+  .admin-layout { grid-template-columns: minmax(0, 1fr); }
+  .backdrop img { object-position: 32% center; }
+  .backdrop::after { background: linear-gradient(180deg, rgb(5 18 22 / 50%), transparent 24%, transparent 55%, rgb(5 18 22 / 54%)); }
+  .backdrop figcaption { inset: 68px auto auto 16px; }
+  .workspace { grid-column: 1; padding: 12px 16px 18px; }
+  .content { align-self: end; margin-block-start: clamp(115px, 23svh, 240px); padding-block: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
