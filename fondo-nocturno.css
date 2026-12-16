@@ -1,3 +1,16 @@
+:root[data-theme="dark"] {
+  --nocturno-image: url("fondo-nocturno-animado.webp");
+  --glass-tint: rgb(25 41 33 / 64%);
+  --glass-highlight: linear-gradient(145deg, rgb(194 236 214 / 12%), transparent 75%);
+  --glass-edge: rgb(161 201 180 / 30%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="dark"] {
+    --nocturno-image: url("fondo-nocturno.webp");
+  }
+}
+
 :root[data-theme="dark"] body {
   isolation: isolate;
 }
@@ -10,5 +23,41 @@
   pointer-events: none;
   background:
     linear-gradient(#0a120eb8, #0a120ed1),
-    url("fondo-nocturno.webp") center / cover no-repeat;
+    var(--nocturno-image) center / cover no-repeat;
+}
+
+:root[data-theme="dark"] :is(.card, .quick-card, .workspace .route-card, .obs-empty, .guide-index, .disclosure, .workflow li, .glossary > div) {
+  background: var(--glass-highlight), var(--glass-tint);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 rgb(218 255 235 / 10%), 0 10px 28px rgb(4 14 9 / 25%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+:root[data-theme="dark"] :is(.quick-card:hover, .workspace .route-card:hover, .workspace .route-card.selected) {
+  --glass-tint: rgb(37 74 56 / 78%);
+  border-color: var(--primary-mid);
+}
+
+:root[data-theme="dark"] .route-card[data-day="saturday"] {
+  border-inline-start-color: var(--primary-mid);
+}
+
+:root[data-theme="dark"] .schedule.saturday {
+  --glass-tint: rgb(37 66 50 / 76%);
+}
+
+:root[data-theme="dark"] .stat-card {
+  background: var(--glass-highlight), rgb(74 126 98 / 20%);
+}
+
+@media (max-width: 768px), (max-width: 950px) and (pointer: coarse) {
+  :root[data-theme="dark"] .observation-list tbody tr {
+    background: var(--glass-highlight), var(--glass-tint);
+    border-color: var(--glass-edge);
+  }
+
+  :root[data-theme="dark"] .observation-list td:not(.col-shaded, .obs-period-two) {
+    background: transparent;
+  }
 }
