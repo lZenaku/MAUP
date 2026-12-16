@@ -68,7 +68,7 @@ img { max-width: 100%; }
   overflow: hidden; min-height: 325px; margin-block: 25px 27px; padding: clamp(25px, 5vw, 65px);
   border-radius: 24px; background: #17372b; color: #fffefa;
 }
-.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#122c23 0%,#19382ce8 37%,#1b392c23 90%), url("../ruta-paisaje.webp") 74% 50% / cover no-repeat; }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#122c23 0%,#17392dec 32%,#18382d9c 48%,#1b392c14 73%), url("portada-observadores.webp") 60% 58% / cover no-repeat; }
 .hero-copy { max-width: 535px; }
 .eyebrow { color: var(--primary); font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
 .hero .eyebrow { color: #c7e7d4; }
@@ -179,8 +179,8 @@ summary { cursor: pointer; font-weight: 750; color: var(--primary); }
   .header-inner { min-height: 62px; gap: 7px; }
   .header-actions { gap: 5px; }
   .site-header .button { padding-inline: 8px; }
-  .hero { min-height: 275px; margin-block: 15px; border-radius: 17px; }
-  .hero::before { background-image: linear-gradient(90deg,#122c23f5 0%,#19382cd9 59%,#1b392c5e 100%), url("../ruta-paisaje.webp"); }
+  .hero { align-items: flex-start; min-height: 330px; margin-block: 15px; padding-bottom: 124px; border-radius: 17px; }
+  .hero::before { background-image: linear-gradient(180deg,#122c23f5 0%,#17372be8 40%,#19382c9c 64%,#1b392c00 100%), url("portada-observadores.webp"); background-position: center, 56% bottom; background-size: 100% 100%, max(100%, 390px) auto; mask-image: linear-gradient(#0000 41%, #000 68%); }
   .hero-copy > p:not(.eyebrow) { font-size: 15px; }
   .two, .three, .method-body, .training, .glossary { grid-template-columns: minmax(0,1fr); }
   .quick-card { display: grid; grid-template-columns: 25px minmax(0,1fr); gap: 3px 10px; padding: 12px; }
