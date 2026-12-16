@@ -1,0 +1,93 @@
+:root {
+  color-scheme: dark;
+  --canvas: #0e1d1a;
+  --panel: #142923;
+  --text: #f1f5ef;
+  --muted: #bccec4;
+  --line: #426057;
+  --accent: #abe0ba;
+  --accent-ink: #142c20;
+  --input: #11221e;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, figure, h1, h2, p { margin: 0; }
+body { color: var(--text); background: var(--canvas); }
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.backdrop { position: relative; display: grid; align-items: end; isolation: isolate; background: #1a3544; }
+.backdrop img { position: absolute; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 34% center; }
+.backdrop::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, #071714bd, transparent 37%), linear-gradient(90deg, transparent 72%, #0e1d1a45); }
+.backdrop figcaption {
+  justify-self: start;
+  margin: clamp(16px, 3vw, 40px);
+  padding: 5px 11px;
+  border: 1px solid #dcece64a;
+  border-radius: 7px;
+  background: #091b19d9;
+  color: #f5f8f4;
+  font-size: 12px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  padding: clamp(20px, 4vw, 56px);
+  background: radial-gradient(ellipse at 90% 0, #254239 0%, transparent 65%), var(--canvas);
+}
+
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.back-link { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--muted); font-weight: 650; font-size: 14px; text-decoration: none; }
+.back-link:hover { color: var(--text); }
+.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--text); font-size: 14px; letter-spacing: .08em; font-weight: 800; }
+.brand img { padding: 3px; border-radius: 8px; background: #fffefa; object-fit: contain; }
+.content { align-self: center; width: min(100%, 440px); margin-inline: auto; padding-block: 28px 20px; }
+.panel { padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line); border-radius: 20px; background: #142923eb; box-shadow: 0 18px 50px #06181266; }
+h1 { margin-bottom: 8px; font-size: clamp(29px, 4vw, 42px); line-height: 1.1; letter-spacing: -.035em; }
+h2 { margin-bottom: 14px; font-size: 18px; }
+.intro { margin-bottom: 22px; color: var(--muted); font-size: 15px; }
+.account-email { padding-bottom: 15px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+
+fieldset { display: grid; min-width: 0; gap: 7px; margin: 0; padding: 0; border: 0; }
+.field { display: grid; gap: 7px; }
+label { font-size: 14px; font-weight: 650; }
+input, button { width: 100%; min-height: 46px; border-radius: 9px; font: inherit; }
+input { padding: 9px 11px; border: 1px solid var(--line); background: var(--input); color: var(--text); }
+input + label, .field + label, .hint + label { margin-top: 7px; }
+button { border: 1px solid transparent; padding: 9px 12px; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .66; cursor: default; }
+.primary { margin-top: 10px; background: var(--accent); color: var(--accent-ink); }
+.primary:hover:not(:disabled) { background: #c2edcd; }
+.secondary { margin-top: 12px; border-color: var(--line); background: transparent; color: var(--text); }
+.secondary:hover:not(:disabled) { background: #294136; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.message { margin-top: 13px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: #233d32; color: var(--text); font-size: 14px; }
+.message[data-error] { border-color: #9b6860; background: #432a27; color: #fff0ec; }
+.hint { color: var(--muted); font-size: 13px; }
+
+.loading { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.loading canvas { width: 176px; height: 144px; image-rendering: pixelated; }
+.loading p { font-size: 15px; font-weight: 700; }
+.loading progress { width: min(100%, 200px); height: 8px; margin-top: 6px; accent-color: var(--accent); }
+
+@media (max-width: 760px) {
+  .admin-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .backdrop { min-height: clamp(168px, 42vw, 275px); }
+  .backdrop img { object-position: 30% 60%; }
+  .backdrop figcaption { margin: 12px; }
+  .workspace { padding: 12px 16px 18px; }
+  .content { align-self: start; padding-block: 15px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading progress { display: none; }
+}
