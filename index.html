@@ -319,7 +319,6 @@ input::placeholder { color: var(--muted); opacity: .86; }
 .obs-tools label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin: 0; cursor: pointer; }
 .obs-tools h3 { font: 700 19px/1.25 var(--font-heading); }
 .obs-tools .distance-guide { flex-basis: 100%; }
-.obs-add { display: flex; justify-content: flex-end; margin-top: 12px; }
 
 .table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
 .obs-table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -340,11 +339,24 @@ input::placeholder { color: var(--muted); opacity: .86; }
   .abundance-add { flex-basis: 44px; min-height: 44px; }
 }
 .obs-table .obs-number { color: var(--muted); font-weight: 700; text-align: center; }
-.obs-toggle { display: none; }
-.obs-empty { padding: 17px; border: 1px dashed var(--border); border-radius: 12px; background: var(--card); color: var(--muted); font-size: 14px; }
-#conteo-content:has(.obs-empty) { display: flex; flex-direction: column; }
-#conteo-content:has(.obs-empty) .obs-table-container { order: 1; }
-#conteo-content:has(.obs-empty) .obs-add { margin: 0 0 12px; }
+.obs-toggle {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 40px; width: 100%; padding: 6px 9px; border: 0; border-radius: 8px;
+  background: var(--input-readonly); color: var(--text); text-align: left; cursor: pointer;
+}
+.obs-toggle:hover { background: var(--primary-light); }
+.obs-toggle::after { content: ""; width: 8px; height: 8px; flex: 0 0 8px; border-right: 2px solid var(--primary); border-bottom: 2px solid var(--primary); transform: rotate(45deg); }
+.obs-toggle[aria-expanded="false"]::after { transform: rotate(-45deg); }
+.observation-list .obs-collapsed > td:not(.obs-number):not(.obs-actions), .obs-collapsed .obs-done { display: none; }
+.obs-current-heading, .obs-toggle-heading, .obs-active .obs-toggle,
+.observation-list tbody tr:not(.obs-active) .obs-index, .obs-collapsed .obs-toggle-index { display: none; }
+.obs-collapsed .obs-toggle-heading { display: inline; }
+.obs-action-buttons { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.obs-done:disabled { opacity: .5; cursor: default; }
+@media (min-width: 1381px) {
+  .observation-list .obs-actions { position: sticky; right: 0; border-inline-start: 1px solid var(--border); }
+}
+.observation-list tr { scroll-margin-block: 10px 75px; }
 .species-picker { min-width: 0; }
 .obs-table .species-picker { width: 176px; }
 .species-results { max-height: 154px; overflow-y: auto; margin-top: 5px; border: 1px solid var(--border); border-radius: 9px; background: var(--input-bg); }
@@ -415,32 +427,19 @@ input::placeholder { color: var(--muted); opacity: .86; }
   .observation-list td { display: block; min-width: 0; padding: 0; border: 0; }
   .observation-list td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 4px; color: var(--muted); font-size: 12px; font-weight: 700; }
   .observation-list .obs-number { grid-column: 1 / -1; padding: 0 48px 0 0; text-align: left; font-size: 14px; }
-  .observation-list .obs-index { display: none; }
-  .observation-list .obs-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    width: 100%;
-    min-height: 44px;
-    padding: 7px 12px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--input-readonly);
-    color: var(--text);
-    text-align: left;
-    cursor: pointer;
-  }
-  .obs-toggle:hover { background: var(--primary-light); }
-  .obs-toggle::after { content: ""; width: 8px; height: 8px; flex: 0 0 8px; border-right: 2px solid var(--primary); border-bottom: 2px solid var(--primary); transform: rotate(45deg); }
-  .obs-toggle[aria-expanded="false"]::after { transform: rotate(-45deg); }
-  .observation-list .obs-collapsed > td:not(.obs-number):not(.obs-delete) { display: none; }
+  .observation-list .obs-index, .obs-toggle-index { display: none; }
+  .obs-active .obs-current-heading { display: flex; align-items: center; min-height: 44px; padding-inline: 12px; }
+  .obs-toggle-heading { display: inline; }
+  .observation-list .obs-toggle { min-height: 44px; padding: 7px 12px; }
+  .observation-list .obs-actions { grid-column: 1 / -1; }
+  .observation-list .obs-collapsed .obs-actions { display: contents; }
+  .observation-list .obs-done { min-height: 44px; }
   .observation-list .species-cell { grid-column: span 2; }
   .observation-list .species-picker, .observation-list input, .observation-list select { width: 100% !important; }
   .observation-list td.col-shaded, .observation-list td.obs-period-two { padding: 7px; border-radius: 9px; }
   .observation-list td.obs-period-two { background: var(--input-readonly); }
   .observation-list .obs-delete { position: absolute; top: 13px; right: 13px; }
-  .observation-list .obs-delete button { min-width: 34px; min-height: 34px; }
+  .observation-list .obs-delete { min-width: 34px; min-height: 34px; }
 }
 
 @media (max-width: 950px) {
@@ -475,7 +474,7 @@ input::placeholder { color: var(--muted); opacity: .86; }
   .sub-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 3px; }
   .sub-tab { flex-shrink: 0; }
   .observation-list tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .observation-list .obs-delete button { min-width: 40px; min-height: 40px; }
+  .observation-list .obs-delete { min-width: 40px; min-height: 40px; }
   .footer-inner { min-height: 59px; }
   .footer-inner .btn { padding-inline: 9px; }
   .export-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1307,11 +1306,6 @@ function showPunto(p) {
   tw.className = 'obs-table-container';
   c.appendChild(tw);
   renderObsTable(p.id, false);
-
-  const addCtrl=document.createElement('div');
-  addCtrl.className = 'obs-add';
-  addCtrl.innerHTML='<button class="btn btn-primary" onclick="addObs(\''+p.id+'\')">+ Agregar avistamiento</button>';
-  c.appendChild(addCtrl);
 }
 
 function gp(pid) { return state.puntos.find(p=>p.id===pid); }
@@ -1570,20 +1564,16 @@ function saveHoraFin(pid, val) { const p=gp(pid); if(p){ p.horaFin=withTimeSecon
 function renderObsTable(pid, showAsist) {
   const p=gp(pid); const wrap=document.getElementById('tw-'+pid);
   if (!wrap||!p) return;
+  ensureOpenObservation(p);
   const isPC=p.tipo==='PC';
   const pcCols = isPC
     ? '<th class="col-shaded">0–5: &lt;25m</th><th class="col-shaded">0–5: 25-50m</th><th>5–10: &lt;25m</th><th>5–10: 25-50m</th>'
     : '<th>&lt;25m</th><th>25-50m</th>';
   const asistCol = showAsist?'<th>Asistemático</th>':'';
-  if (!p.obs.length) {
-    wrap.innerHTML = '<p class="obs-empty">Aún no hay avistamientos en este '+(isPC?'punto':'transecto')+'.</p>';
-    refreshCountIntervals(pid);
-    return;
-  }
   wrap.innerHTML='<div class="table-wrap observation-list"><table class="obs-table"><thead><tr>'
     +'<th>#</th><th>Especie (código)</th><th>Identificación</th><th>Comportamiento</th>'
     +'<th>Alt. forrajeo</th><th>Dist. obs. (m)</th>'
-    +pcCols+asistCol+'<th>Eliminar</th>'
+    +pcCols+asistCol+'<th class="obs-actions">Acciones</th>'
     +'</tr></thead><tbody id="obs-body-'+pid+'"></tbody></table></div>';
   p.obs.forEach((_,idx)=>renderObsRow(pid,idx,showAsist));
   refreshCountIntervals(pid);
@@ -1677,7 +1667,18 @@ function createSpeciesPicker(id, selectedCode, onSelect, emptyLabel) {
   return picker;
 }
 
-const collapsedObservations = new WeakSet();
+const reopenedObservations = new WeakSet();
+
+function hasObservationSpecies(ob) {
+  return Boolean(ob.especie?.trim());
+}
+
+function ensureOpenObservation(p) {
+  const last = p.obs.at(-1);
+  if (last && !last.listo) return;
+  p.obs.push({ especie:'', identificacion:'VISUAL', comportamiento:'', altForrajeo:'', distObs:'',
+    c1_25:'',c1_50:'',c2_25:'',c2_50:'', tr_25:'',tr_50:'', asist:'' });
+}
 
 function renderObsRow(pid, idx, showAsist) {
   const p=gp(pid); const ob=p.obs[idx]; const isPC=p.tipo==='PC';
@@ -1696,14 +1697,17 @@ function renderObsRow(pid, idx, showAsist) {
   const tr=document.createElement('tr');
   tr.id = 'obs-row-'+pid+'-'+idx;
   tr.innerHTML='<td class="obs-number"><span class="obs-index">'+(idx+1)+'</span>'
-    +'<button type="button" class="obs-toggle"></button></td>'
+    +'<span class="obs-current-heading"></span>'
+    +'<button type="button" class="obs-toggle"><span class="obs-toggle-index">'+(idx+1)+'</span><span class="obs-toggle-heading"></span></button></td>'
     +'<td class="species-cell" data-label="Especie"></td>'
     +'<td data-label="Identificación"><select data-observation-field="identificacion" aria-label="Identificación" style="width:104px" onchange="setOb(\''+pid+'\','+idx+',\'identificacion\',this.value)">'+idOpts+'</select></td>'
     +'<td data-label="Comportamiento"><select data-observation-field="comportamiento" aria-label="Comportamiento" style="width:144px" onchange="setOb(\''+pid+'\','+idx+',\'comportamiento\',this.value)"><option value="">—</option>'+cOpts+'</select></td>'
     +'<td data-label="Altura de forrajeo"><select data-observation-field="altForrajeo" aria-label="Altura de forrajeo" style="width:128px" onchange="setOb(\''+pid+'\','+idx+',\'altForrajeo\',this.value)"><option value="">—</option>'+aOpts+'</select></td>'
     +'<td data-label="Dist. al observador (m)"><input aria-label="Dist. al observador (m)" type="number" min="0" style="width:54px" value="'+(ob.distObs||'')+'" onchange="setOb(\''+pid+'\','+idx+',\'distObs\',this.value)"></td>'
     +pcCells+asistCell
-    +'<td class="obs-delete"><button class="btn btn-danger btn-sm icon-button" aria-label="Eliminar avistamiento" onclick="removeObs(\''+pid+'\','+idx+')">✕</button></td>';
+    +'<td class="obs-actions"><div class="obs-action-buttons">'
+    +'<button type="button" class="btn btn-primary btn-sm obs-done">Listo</button>'
+    +'<button type="button" class="btn btn-danger btn-sm icon-button obs-delete" aria-label="Eliminar avistamiento" onclick="removeObs(\''+pid+'\','+idx+')">✕</button></div></td>';
   for (const input of tr.querySelectorAll('[data-abundance-field]')) {
     const control = document.createElement('div');
     control.className = 'abundance-control';
@@ -1722,43 +1726,64 @@ function renderObsRow(pid, idx, showAsist) {
     control.append(input, button);
   }
   const toggle = tr.querySelector('.obs-toggle');
+  const heading = tr.querySelector('.obs-current-heading');
+  const toggleHeading = tr.querySelector('.obs-toggle-heading');
+  const done = tr.querySelector('.obs-done');
   const fieldIds = Array.from(tr.cells).slice(1, -1).map((cell, i) => {
     cell.id = 'obs-field-'+pid+'-'+idx+'-'+i;
     return cell.id;
   });
   toggle.setAttribute('aria-controls', fieldIds.join(' '));
-  const updateHeading = code => {
-    toggle.textContent = 'Avistamiento '+(idx+1)+(code ? ': '+code : '');
-  };
-  const updateExpanded = () => {
-    const collapsed = collapsedObservations.has(ob);
+
+  function updateHeading() {
+    const label = 'Avistamiento '+(idx+1)+(ob.especie ? ': '+ob.especie : '');
+    heading.textContent = toggleHeading.textContent = label;
+    toggle.setAttribute('aria-label', label);
+    done.disabled = !hasObservationSpecies(ob);
+  }
+
+  function updateExpanded() {
+    const active = idx === p.obs.length - 1;
+    const collapsed = !active && !reopenedObservations.has(ob);
+    tr.classList.toggle('obs-active', active);
     tr.classList.toggle('obs-collapsed', collapsed);
+    tr.cells[0].colSpan = collapsed ? tr.cells.length - 1 : 1;
     toggle.setAttribute('aria-expanded', String(!collapsed));
-  };
-  updateHeading(ob.especie);
+  }
+
+  updateHeading();
   updateExpanded();
   toggle.addEventListener('click', () => {
-    if (collapsedObservations.has(ob)) collapsedObservations.delete(ob);
-    else collapsedObservations.add(ob);
+    if (reopenedObservations.has(ob)) reopenedObservations.delete(ob);
+    else reopenedObservations.add(ob);
     updateExpanded();
+  });
+  done.addEventListener('click', () => {
+    if (!hasObservationSpecies(ob)) return;
+    ob.listo = true;
+    reopenedObservations.delete(ob);
+    const previousLength = p.obs.length;
+    ensureOpenObservation(p);
+    updateExpanded();
+    if (p.obs.length > previousLength) renderObsRow(pid, previousLength, showAsist);
+    refreshCountIntervals(pid);
+    autosave();
+
+    const activeRow = document.getElementById('obs-row-'+pid+'-'+(p.obs.length-1));
+    activeRow.tabIndex = -1;
+    activeRow.focus({preventScroll: true});
+    activeRow.scrollIntoView({block:'nearest', inline:'nearest'});
   });
 
   tr.querySelector('.species-cell').appendChild(createSpeciesPicker(
     'species-'+pid+'-'+idx, ob.especie, code => {
       setOb(pid, idx, 'especie', code);
-      updateHeading(code);
+      updateHeading();
     }, 'Quitar especie'
   ));
   document.getElementById('obs-body-'+pid).appendChild(tr);
 }
 
-function addObs(pid) {
-  const p=gp(pid);
-  p.obs.push({ especie:'', identificacion:'VISUAL', comportamiento:'', altForrajeo:'', distObs:'',
-    c1_25:'',c1_50:'',c2_25:'',c2_50:'', tr_25:'',tr_50:'', asist:'' });
-  renderObsTable(pid, document.getElementById('asist-'+pid)?.checked||false);
-  autosave();
-}
 function saveCountAbundance(pid, idx, key, input) {
   if (input.disabled) return;
   setOb(pid, idx, key, input.value);
@@ -1976,6 +2001,7 @@ function setNido(i,key,val)   { state.nidos[i][key]=val; autosave(); }
 function renderExportSummary() {
   const totalIndividuos = state.puntos.reduce((total, punto) => {
     return total + punto.obs.reduce((subtotal, ob) => {
+      if (!hasObservationSpecies(ob)) return subtotal;
       const camposAbundancia = punto.tipo === 'PC'
         ? ['c1_25', 'c1_50', 'c2_25', 'c2_50', 'asist']
         : ['tr_25', 'tr_50', 'asist'];
@@ -1993,7 +2019,7 @@ function renderExportSummary() {
 
   state.puntos.forEach(p => {
     p.obs.forEach(ob => {
-      if (ob.especie) especiesSet.add(ob.especie);
+      if (hasObservationSpecies(ob)) especiesSet.add(ob.especie);
     });
   });
 
@@ -2042,16 +2068,11 @@ function obsRows(puntos, isPC) {
   puntos.forEach(p=>{
     const inicio = (p.horaInicio || '').slice(0, 5);
     const fin = (p.horaFin || '').slice(0, 5);
-    if (!p.obs.length) {
-      rows.push(isPC ? [cod,p.codigo,inicio,fin,'','','','','','','','','','']
-                     : [cod,p.codigo,inicio,fin,'','','','','','','','']);
-    } else {
-      p.obs.forEach(ob=>{
-        const altura = (ob.altForrajeo === 'Aereo' ? 'Estrato_aereo' : ob.altForrajeo || '').toUpperCase();
-        rows.push(isPC
-          ? [cod,p.codigo,inicio,fin,ob.especie,ob.identificacion,ob.comportamiento,altura,ob.distObs,ob.c1_25,ob.c1_50,ob.c2_25,ob.c2_50,ob.asist||'']
-          : [cod,p.codigo,inicio,fin,ob.especie,ob.identificacion,ob.comportamiento,altura,ob.distObs,ob.tr_25,ob.tr_50,ob.asist||'']);
-      });
+    for (const ob of p.obs.filter(hasObservationSpecies)) {
+      const altura = (ob.altForrajeo === 'Aereo' ? 'Estrato_aereo' : ob.altForrajeo || '').toUpperCase();
+      rows.push(isPC
+        ? [cod,p.codigo,inicio,fin,ob.especie,ob.identificacion,ob.comportamiento,altura,ob.distObs,ob.c1_25,ob.c1_50,ob.c2_25,ob.c2_50,ob.asist||'']
+        : [cod,p.codigo,inicio,fin,ob.especie,ob.identificacion,ob.comportamiento,altura,ob.distObs,ob.tr_25,ob.tr_50,ob.asist||'']);
     }
   });
   return rows;
@@ -2101,10 +2122,10 @@ function exportExcel() {
 
 function showPreview() {
   const area=document.getElementById('preview-area');
-  const totalObs=state.puntos.reduce((s,p)=>s+p.obs.length,0);
-  if (!totalObs) { area.innerHTML='<div class="alert alert-warning">No hay avistamientos registrados aún.</div>'; return; }
+  const hasSightings = state.puntos.some(p => p.obs.some(hasObservationSpecies));
+  if (!hasSightings) { area.innerHTML='<div class="alert alert-warning">No hay avistamientos registrados aún.</div>'; return; }
   let html='<div class="table-wrap"><table class="obs-table"><thead><tr><th>Punto</th><th>Especie</th><th>Identificación</th><th>Comportamiento</th><th>Distancia</th></tr></thead><tbody>';
-  state.puntos.forEach(p=>p.obs.forEach(ob=>{
+  state.puntos.forEach(p=>p.obs.filter(hasObservationSpecies).forEach(ob=>{
     html+='<tr><td>'+p.codigo+'</td><td>'+ob.especie+'</td><td>'+ob.identificacion+'</td><td>'+ob.comportamiento+'</td><td>'+(ob.distObs?ob.distObs+'m':'')+'</td></tr>';
   }));
   html+='</tbody></table></div>';
