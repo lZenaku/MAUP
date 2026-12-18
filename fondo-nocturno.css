@@ -1,6 +1,6 @@
 :root[data-theme="dark"] {
   --nocturno-image: url("fondo-nocturno-animado.webp");
-  --glass-tint: rgb(25 41 33 / 64%);
+  --glass-tint: rgb(25 41 33 / 56%);
   --glass-highlight: linear-gradient(145deg, rgb(194 236 214 / 12%), transparent 75%);
   --glass-edge: rgb(161 201 180 / 30%);
 }
@@ -35,7 +35,7 @@
 }
 
 :root[data-theme="dark"] :is(.quick-card:hover, .workspace .route-card:hover, .workspace .route-card.selected) {
-  --glass-tint: rgb(37 74 56 / 78%);
+  --glass-tint: rgb(37 74 56 / 71%);
   border-color: var(--primary-mid);
 }
 
@@ -44,11 +44,11 @@
 }
 
 :root[data-theme="dark"] .schedule.saturday {
-  --glass-tint: rgb(37 66 50 / 76%);
+  --glass-tint: rgb(37 66 50 / 69%);
 }
 
 :root[data-theme="dark"] .stat-card {
-  background: var(--glass-highlight), rgb(74 126 98 / 20%);
+  background: var(--glass-highlight), rgb(74 126 98 / 17%);
 }
 
 @media (max-width: 768px), (max-width: 950px) and (pointer: coarse) {
