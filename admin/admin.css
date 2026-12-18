@@ -118,3 +118,99 @@ button:disabled { opacity: .66; cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   .loading progress { display: none; }
 }
+
+.admin-layout.is-dashboard { grid-template-columns: minmax(0, 1fr); }
+.is-dashboard .workspace { grid-column: 1; }
+.is-dashboard .backdrop::after { background: linear-gradient(180deg, rgb(5 19 20 / 55%), rgb(5 19 20 / 43%) 45%, rgb(5 19 20 / 65%)); }
+.is-dashboard .backdrop figcaption {
+  inset: calc(clamp(20px, 4vw, 56px) + 7px) auto auto 50%;
+  transform: translateX(-50%);
+}
+.is-dashboard .content { align-self: start; width: min(100%, 1100px); padding-block: 36px 18px; }
+.dashboard-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 19px; }
+.dashboard-header h1 { margin: 0 0 5px; text-shadow: 0 2px 10px #071616; }
+.dashboard-header .account-email { padding: 0; border: 0; color: var(--text); font-size: 14px; text-shadow: 0 2px 8px #071616; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-actions button { width: auto; min-height: 44px; margin: 0; border: 1px solid var(--glass-edge); background: rgb(9 23 23 / 76%); }
+.dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); align-items: start; gap: 18px; }
+.dashboard .panel { min-width: 0; padding: clamp(18px, 3vw, 30px); }
+.dashboard .panel h2 { margin-bottom: 8px; font-size: clamp(22px, 2.8vw, 29px); line-height: 1.2; letter-spacing: -.025em; }
+.dashboard .panel .intro { margin-bottom: 17px; }
+.password-panel { max-width: 500px; margin-bottom: 18px; }
+.dashboard #session-message { margin: 0 0 15px; }
+.dashboard-nav { display: none; }
+
+.module-action { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.module-action .primary { margin: 0; }
+.monitor-list { margin: 16px 0 0; padding: 0; list-style: none; }
+.monitor-list:empty { display: none; }
+.monitor-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid rgb(220 241 236 / 21%);
+}
+.monitor-list span { overflow-wrap: anywhere; }
+.monitor-list .remove-monitor {
+  width: auto;
+  min-height: 44px;
+  padding: 5px 10px;
+  border: 1px solid rgb(233 176 166 / 42%);
+  background: rgb(52 26 24 / 60%);
+  color: #ffe4dd;
+  font-size: 14px;
+}
+.monitor-list .remove-monitor:hover:not(:disabled) { background: rgb(99 48 42 / 75%); }
+.retry { width: auto; }
+
+.connection-status {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 9px;
+  border: 1px solid rgb(238 201 129 / 45%);
+  border-radius: 8px;
+  background: rgb(58 42 22 / 75%);
+  color: #ffe8bb;
+  font-size: 13px;
+  font-weight: 650;
+}
+#sample-minutes {
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--input);
+  color: var(--text);
+  font: inherit;
+}
+.station-schedule { margin-top: 4px; padding: 10px 12px; border: 1px solid var(--glass-edge); border-radius: 9px; background: rgb(9 23 23 / 60%); font-size: 14px; }
+.station-schedule p { color: var(--muted); }
+.station-schedule output { display: block; margin-top: 5px; color: var(--text); font-variant-numeric: tabular-nums; }
+.station-schedule output:empty { display: none; }
+
+@media (max-width: 760px) {
+  .is-dashboard .backdrop figcaption { inset: 68px auto auto 16px; transform: none; }
+  .is-dashboard .content { margin-block-start: 0; padding-block-start: 57px; }
+  .dashboard-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .dashboard-nav { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
+  .dashboard-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 10px;
+    border: 1px solid var(--glass-edge);
+    border-radius: 8px;
+    background: rgb(9 23 23 / 76%);
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 650;
+    text-underline-offset: 3px;
+  }
+  .dashboard-grid h2 { scroll-margin-top: 16px; }
+}
+@media (max-width: 460px) {
+  .module-action { grid-template-columns: minmax(0, 1fr); }
+}

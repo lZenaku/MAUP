@@ -827,6 +827,7 @@ input::placeholder { color: var(--muted); opacity: .86; }
   </form>
 </dialog>
 
+<script src="admin/auth-config.js?v=activo"></script>
 <script src="rutas.js"></script>
 <script>
 // ══════════ CONSTANTS ══════════
@@ -843,6 +844,7 @@ const MONITORES_PERMANENTES = [
   'Yesica Bustamante',
   'Yuri Peña'
 ];
+const MONITOR_CACHE_KEY = 'maup_monitor_catalog';
 const MAX_EQUIPO_CAMPO = 8;
 
 const ESPECIES = [
@@ -1134,9 +1136,51 @@ function nextStep() { if(state.currentStep<6) goStep(state.currentStep+1); }
 function prevStep() { if(state.currentStep>0) goStep(state.currentStep-1); }
 
 // ══════════ EQUIPO ══════════
-function buildMonitorOptions() {
+function readCachedMonitorOptions() {
+  try {
+    const names = JSON.parse(localStorage.getItem(MONITOR_CACHE_KEY));
+    if (Array.isArray(names) && names.every(name => typeof name === 'string' && name.length)) return names;
+  } catch {}
+  return MONITORES_PERMANENTES;
+}
+
+function buildMonitorOptions(names = readCachedMonitorOptions()) {
+  const ordered = [...names].sort((a, b) => a.localeCompare(b, 'es-PE'));
   for (const select of document.querySelectorAll('[data-monitor]')) {
-    for (const name of MONITORES_PERMANENTES) select.add(new Option(name, name));
+    const selected = select.value;
+    const placeholder = select.options[0];
+    const options = ordered.map(name => new Option(name, name));
+    // Los borradores conservan el nombre seleccionado al retirar a alguien del catálogo.
+    if (selected && !ordered.includes(selected)) {
+      const previous = new Option(selected, selected);
+      previous.disabled = true;
+      options.push(previous);
+    }
+    select.replaceChildren(placeholder, ...options);
+    select.value = selected;
+  }
+}
+
+async function refreshMonitorOptions() {
+  const { projectUrl, publishableKey } = window.MAUP_AUTH ?? {};
+  if (!projectUrl || !publishableKey) return;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6500);
+  try {
+    const response = await fetch(new URL('/rest/v1/maup_monitors?select=name', projectUrl), {
+      headers: { apikey: publishableKey },
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    if (!response.ok) return;
+    const names = (await response.json()).map(row => row.name);
+    if (!names.every(name => typeof name === 'string' && name.length)) return;
+    buildMonitorOptions(names);
+    localStorage.setItem(MONITOR_CACHE_KEY, JSON.stringify(names));
+  } catch {
+    // Si no hay conexión, queda disponible el último catálogo guardado en el dispositivo.
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
@@ -2167,6 +2211,10 @@ if (!restored) {
   document.getElementById('fecha').value = new Date().toISOString().slice(0,10);
   _addEquipoRow('');
 }
+refreshMonitorOptions();
+window.addEventListener('pageshow', event => {
+  if (event.persisted) refreshMonitorOptions();
+});
 </script>
 </body>
 </html>

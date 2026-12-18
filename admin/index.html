@@ -8,11 +8,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Administración · MAUP</title>
   <link rel="icon" href="../PAU_logo.png">
-  <link rel="stylesheet" href="admin.css?v=foto-completa">
+  <link rel="stylesheet" href="admin.css?v=panel">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.102.0/dist/umd/supabase.js" integrity="sha384-poKfwTwdwtKSNytBl3naRZbL6oWsW0sXebHBBcIdv25HCh9elYfWO0B7QjfL8yZq" crossorigin="anonymous"></script>
   <script defer src="auth-config.js?v=activo"></script>
   <script defer src="zenaida.js"></script>
-  <script defer src="admin.js"></script>
+  <script defer src="settings.js"></script>
+  <script defer src="admin.js?v=panel"></script>
 </head>
 <body>
   <main class="admin-layout">
@@ -60,26 +61,86 @@
           <progress aria-label="Preparando el panel"></progress>
         </section>
 
-        <section id="account" class="panel" aria-labelledby="account-heading" hidden>
-          <h1 id="account-heading" tabindex="-1">Administración</h1>
-          <p id="account-email" class="intro account-email"></p>
-          <h2 id="password-heading">Cambiar contraseña</h2>
-          <form id="password-form" method="post" aria-labelledby="password-heading">
-            <fieldset id="password-controls">
-              <div id="current-password-row" class="field">
-                <label for="current-password">Contraseña actual</label>
-                <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
-              </div>
-              <label for="new-password">Nueva contraseña</label>
-              <input id="new-password" name="newPassword" type="password" autocomplete="new-password" aria-describedby="password-hint" minlength="15" required>
-              <p id="password-hint" class="hint">Usa al menos 15 caracteres.</p>
-              <label for="confirm-password">Repetir contraseña nueva</label>
-              <input id="confirm-password" name="confirmation" type="password" autocomplete="new-password" minlength="15" required>
-              <button class="primary" type="submit">Guardar contraseña</button>
-            </fieldset>
-          </form>
-          <p id="account-message" class="message" role="status" hidden></p>
-          <button id="sign-out" type="button" class="secondary">Cerrar sesión</button>
+        <section id="account" class="dashboard" aria-labelledby="account-heading" hidden>
+          <header class="dashboard-header">
+            <div>
+              <h1 id="account-heading" tabindex="-1">Panel de administración</h1>
+              <p id="account-email" class="account-email"></p>
+            </div>
+            <div class="account-actions">
+              <button id="toggle-password" type="button" class="secondary" aria-expanded="false" aria-controls="password-panel">Cambiar contraseña</button>
+              <button id="sign-out" type="button" class="secondary">Cerrar sesión</button>
+            </div>
+          </header>
+          <p id="session-message" class="message" role="status" hidden></p>
+          <nav class="dashboard-nav" aria-label="Secciones del panel">
+            <a href="#monitor-heading">Monitores</a>
+            <a href="#station-heading">Estación meteorológica</a>
+          </nav>
+
+          <section id="password-panel" class="panel password-panel" aria-labelledby="password-heading" hidden>
+            <h2 id="password-heading">Cambiar contraseña</h2>
+            <form id="password-form" method="post" aria-labelledby="password-heading">
+              <fieldset id="password-controls">
+                <div id="current-password-row" class="field">
+                  <label for="current-password">Contraseña actual</label>
+                  <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+                </div>
+                <label for="new-password">Nueva contraseña</label>
+                <input id="new-password" name="newPassword" type="password" autocomplete="new-password" aria-describedby="password-hint" minlength="15" required>
+                <p id="password-hint" class="hint">Usa al menos 15 caracteres.</p>
+                <label for="confirm-password">Repetir contraseña nueva</label>
+                <input id="confirm-password" name="confirmation" type="password" autocomplete="new-password" minlength="15" required>
+                <button class="primary" type="submit">Guardar contraseña</button>
+              </fieldset>
+            </form>
+            <p id="account-message" class="message" role="status" hidden></p>
+          </section>
+
+          <div class="dashboard-grid">
+            <section class="panel" aria-labelledby="monitor-heading">
+              <h2 id="monitor-heading">Monitores</h2>
+              <p class="intro">Administra los nombres disponibles en los desplegables del formulario de campo.</p>
+              <form id="monitor-form" method="post">
+                <fieldset id="monitor-controls" disabled>
+                  <label for="monitor-name">Nombre completo</label>
+                  <div class="module-action">
+                    <input id="monitor-name" name="name" type="text" maxlength="120" required>
+                    <button type="submit" class="primary">Añadir monitor</button>
+                  </div>
+                </fieldset>
+              </form>
+              <p id="monitor-message" class="message" role="status" hidden></p>
+              <button id="reload-monitors" class="secondary retry" type="button" hidden>Volver a cargar la lista</button>
+              <ul id="monitor-list" class="monitor-list" aria-label="Monitores disponibles"></ul>
+            </section>
+
+            <section class="panel" aria-labelledby="station-heading">
+              <h2 id="station-heading">Estación meteorológica</h2>
+              <p class="connection-status">Pendiente de conexión</p>
+              <p class="intro">Define cada cuánto deberá medir la estación EBIU. MAUP guardará el intervalo para cuando se conecte el equipo.</p>
+              <form id="station-form" method="post">
+                <fieldset id="station-controls" disabled>
+                  <label for="sample-minutes">Intervalo de muestreo</label>
+                  <select id="sample-minutes" name="minutes" required>
+                    <option value="">Selecciona un intervalo</option>
+                    <option value="5">Cada 5 minutos</option>
+                    <option value="10">Cada 10 minutos</option>
+                    <option value="15">Cada 15 minutos</option>
+                    <option value="30">Cada 30 minutos</option>
+                    <option value="60">Cada hora</option>
+                  </select>
+                  <div class="station-schedule">
+                    <p>Horarios de muestreo · America/Lima</p>
+                    <output id="station-times" for="sample-minutes"></output>
+                  </div>
+                  <button type="submit" class="primary">Guardar intervalo</button>
+                </fieldset>
+              </form>
+              <p id="station-message" class="message" role="status" hidden></p>
+              <button id="reload-station" class="secondary retry" type="button" hidden>Volver a cargar la configuración</button>
+            </section>
+          </div>
         </section>
       </div>
     </div>

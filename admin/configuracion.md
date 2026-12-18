@@ -12,3 +12,13 @@
 ```
 
 El enlace se confirma con «Aceptar invitación». Después, cada usuario define su contraseña desde su cuenta. Las invitaciones caducadas se reemplazan desde el proveedor.
+
+## Conectar el muestreo de EBIU
+
+El panel guarda el intervalo deseado en la fila `id = 1` de `public.maup_station_settings`, en la columna `sample_minutes`. Admite 5, 10, 15, 30 y 60 minutos. El valor inicial es 15.
+
+Cuando se conecte el ESP8266, el adaptador del servidor deberá leer esa fila y publicar su valor como atributo compartido `sampleMinutes` del dispositivo en ThingsBoard. Mantén las credenciales de Supabase y ThingsBoard en el servidor. El navegador solo guarda el intervalo en MAUP. [Atributos compartidos de ThingsBoard](https://thingsboard.io/docs/user-guide/digital-twins/attributes/#shared-attributes)
+
+El firmware deberá usar la hora sincronizada de `America/Lima` y tomar una muestra cuando el minuto de la hora sea múltiplo del intervalo, comenzando en el minuto 00. Al aplicar un cambio, calcula el siguiente horario a partir del reloj y toma una sola muestra por horario. Por ejemplo, 15 minutos corresponden a `XX:00`, `XX:15`, `XX:30` y `XX:45`.
+
+La conexión se verifica cuando el dispositivo confirma que recibió el atributo y envía muestras en los horarios configurados.

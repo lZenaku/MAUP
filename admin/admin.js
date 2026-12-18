@@ -10,6 +10,9 @@ const accountMessage = document.getElementById("account-message");
 const currentPassword = document.getElementById("current-password");
 const currentPasswordRow = document.getElementById("current-password-row");
 const logoutButton = document.getElementById("sign-out");
+const passwordPanel = document.getElementById("password-panel");
+const passwordToggle = document.getElementById("toggle-password");
+const sessionMessage = document.getElementById("session-message");
 const inviteButton = document.getElementById("accept-invite");
 const cancelInviteButton = document.getElementById("cancel-invite");
 const inviteKey = "maup-admin-password-setup";
@@ -25,7 +28,9 @@ window.addEventListener("hashchange", () => {
 });
 
 let auth;
+let settings;
 let authorizedUser;
+let accountRequest = 0;
 let stopAnimation = () => {};
 
 function announce(element, message, isError = false) {
@@ -38,32 +43,62 @@ function show(view, focus = false) {
   stopAnimation();
   stopAnimation = () => {};
   for (const section of views) section.hidden = section.id !== view;
+  document.querySelector(".admin-layout").classList.toggle("is-dashboard", view === "account");
   if (view === "loading") stopAnimation = playZenaida(document.getElementById("zenaida"));
   if (focus) document.querySelector("#" + view + " h1")?.focus();
 }
 
+function setPasswordVisibility(visible) {
+  passwordPanel.hidden = !visible;
+  passwordToggle.setAttribute("aria-expanded", String(visible));
+}
+
+function configurePasswordForm(isSetup) {
+  currentPasswordRow.hidden = isSetup;
+  currentPassword.disabled = isSetup;
+  currentPassword.required = !isSetup;
+  passwordToggle.textContent = isSetup ? "Crear contraseña" : "Cambiar contraseña";
+  document.getElementById("password-heading").textContent = isSetup ? "Crea tu contraseña" : "Cambiar contraseña";
+}
+
+passwordToggle.addEventListener("click", () => {
+  const open = passwordPanel.hidden;
+  setPasswordVisibility(open);
+  if (open) passwordPanel.querySelector("input:not(:disabled)").focus();
+  else {
+    passwordForm.reset();
+    announce(accountMessage, "");
+  }
+});
+
 function clearAccount() {
+  accountRequest++;
   authorizedUser = null;
+  settings?.reset();
   sessionStorage.removeItem(inviteKey);
   passwordForm.reset();
+  setPasswordVisibility(false);
   document.getElementById("account-email").textContent = "";
   announce(accountMessage, "");
+  announce(sessionMessage, "");
 }
 
 function displayAccount(user) {
   authorizedUser = user;
   const isSetup = sessionStorage.getItem(inviteKey) === user.id;
-  currentPasswordRow.hidden = isSetup;
-  currentPassword.disabled = isSetup;
-  currentPassword.required = !isSetup;
+  configurePasswordForm(isSetup);
+  setPasswordVisibility(isSetup);
   document.getElementById("account-email").textContent = user.email;
-  document.getElementById("password-heading").textContent = isSetup ? "Crea tu contraseña" : "Cambiar contraseña";
   show("account", true);
+  settings.open();
 }
 
-async function openAccount(fromInvite = false) {
+async function openAccount({ fromInvite = false, minimumMs = 0 } = {}) {
+  const request = ++accountRequest;
   show("loading");
+  const visibleSince = performance.now();
   const { data, error } = await auth.getUser();
+  if (request !== accountRequest) return;
   const user = data?.user;
   if (error || user?.app_metadata?.maup_role !== "admin") {
     await auth.signOut({ scope: "local" });
@@ -72,6 +107,9 @@ async function openAccount(fromInvite = false) {
     announce(loginMessage, error ? "No se pudo verificar tu sesión. Intenta ingresar de nuevo." : "Esta cuenta no tiene acceso a Administración.", true);
     return;
   }
+  const remaining = minimumMs - (performance.now() - visibleSince);
+  if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+  if (request !== accountRequest) return;
   if (fromInvite) sessionStorage.setItem(inviteKey, user.id);
   displayAccount(user);
 }
@@ -92,7 +130,7 @@ loginForm.addEventListener("submit", async event => {
       return;
     }
     announce(loginMessage, "");
-    await openAccount();
+    await openAccount({ minimumMs: 2000 });
   } catch {
     show("login");
     announce(loginMessage, "No se pudo conectar con el servicio de acceso. Intenta de nuevo.", true);
@@ -109,7 +147,7 @@ inviteButton.addEventListener("click", async () => {
   try {
     const { error } = await auth.verifyOtp({ token_hash: inviteToken, type: "invite" });
     if (error) throw error;
-    await openAccount(true);
+    await openAccount({ fromInvite: true, minimumMs: 2000 });
   } catch {
     show("login", true);
     announce(loginMessage, "No se pudo aceptar la invitación. Solicita un enlace nuevo si el anterior caducó.", true);
@@ -150,7 +188,9 @@ passwordForm.addEventListener("submit", async event => {
     }
     sessionStorage.removeItem(inviteKey);
     passwordForm.reset();
-    displayAccount(data.user);
+    if (!authorizedUser || authorizedUser.id !== data.user.id) return;
+    authorizedUser = data.user;
+    configurePasswordForm(false);
     announce(accountMessage, "Contraseña actualizada.");
   } catch {
     announce(accountMessage, "No se pudo conectar con el servicio de acceso. Intenta de nuevo.", true);
@@ -169,7 +209,7 @@ logoutButton.addEventListener("click", async () => {
     if (error) throw error;
     announce(loginMessage, "");
   } catch {
-    announce(accountMessage, "No se pudo cerrar la sesión. Intenta de nuevo.", true);
+    announce(sessionMessage, "No se pudo cerrar la sesión. Intenta de nuevo.", true);
   } finally {
     logoutButton.disabled = false;
     passwordControls.disabled = false;
@@ -187,9 +227,11 @@ async function initialize() {
     return;
   }
   try {
-    auth = window.supabase.createClient(projectUrl, publishableKey, {
+    const client = window.supabase.createClient(projectUrl, publishableKey, {
       auth: { detectSessionInUrl: false, storage: sessionStorage, storageKey: "maup-admin-auth" },
-    }).auth;
+    });
+    auth = client.auth;
+    settings = bindMaupSettings(client);
     auth.onAuthStateChange(event => {
       if (event !== "SIGNED_OUT") return;
       clearAccount();
