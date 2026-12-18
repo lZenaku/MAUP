@@ -8,11 +8,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Administración · MAUP</title>
   <link rel="icon" href="../PAU_logo.png">
-  <link rel="stylesheet" href="admin.css?v=panel">
+  <link rel="stylesheet" href="admin.css?v=intervalo">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.102.0/dist/umd/supabase.js" integrity="sha384-poKfwTwdwtKSNytBl3naRZbL6oWsW0sXebHBBcIdv25HCh9elYfWO0B7QjfL8yZq" crossorigin="anonymous"></script>
   <script defer src="auth-config.js?v=activo"></script>
   <script defer src="zenaida.js"></script>
-  <script defer src="settings.js"></script>
+  <script defer src="settings.js?v=intervalo"></script>
   <script defer src="admin.js?v=panel"></script>
 </head>
 <body>
@@ -130,10 +130,6 @@
                     <option value="30">Cada 30 minutos</option>
                     <option value="60">Cada hora</option>
                   </select>
-                  <div class="station-schedule">
-                    <p>Horarios de muestreo · America/Lima</p>
-                    <output id="station-times" for="sample-minutes"></output>
-                  </div>
                   <button type="submit" class="primary">Guardar intervalo</button>
                 </fieldset>
               </form>

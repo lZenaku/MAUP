@@ -10,7 +10,6 @@ function bindMaupSettings(client) {
   const stationForm = document.getElementById("station-form");
   const stationControls = document.getElementById("station-controls");
   const sampleMinutes = document.getElementById("sample-minutes");
-  const stationTimes = document.getElementById("station-times");
   const stationMessage = document.getElementById("station-message");
   const reloadStation = document.getElementById("reload-station");
   const saveInterval = stationForm.querySelector('button[type="submit"]');
@@ -99,13 +98,9 @@ function bindMaupSettings(client) {
     editMonitors(client.from("maup_monitors").insert({ name }), "Monitor añadido.");
   });
 
-  function showSchedule() {
+  function updateSaveIntervalButton() {
     const minutes = Number(sampleMinutes.value);
-    const schedule = intervals.has(minutes)
-      ? Array.from({ length: 60 / minutes }, (_, index) => "XX:" + String(index * minutes).padStart(2, "0"))
-      : [];
-    stationTimes.textContent = schedule.join(" · ");
-    saveInterval.disabled = !schedule.length || minutes === savedInterval;
+    saveInterval.disabled = !intervals.has(minutes) || minutes === savedInterval;
   }
 
   async function loadStation(signal, notice = "") {
@@ -119,7 +114,7 @@ function bindMaupSettings(client) {
       if (error || !intervals.has(data?.sample_minutes)) throw error || new Error("Intervalo inválido");
       savedInterval = data.sample_minutes;
       sampleMinutes.value = String(savedInterval);
-      showSchedule();
+      updateSaveIntervalButton();
       stationControls.disabled = false;
       announce(stationMessage, notice);
     } catch {
@@ -129,7 +124,7 @@ function bindMaupSettings(client) {
     }
   }
 
-  sampleMinutes.addEventListener("change", showSchedule);
+  sampleMinutes.addEventListener("change", updateSaveIntervalButton);
   stationForm.addEventListener("submit", async event => {
     event.preventDefault();
     const minutes = Number(sampleMinutes.value);
@@ -150,7 +145,7 @@ function bindMaupSettings(client) {
       }
       savedInterval = data.sample_minutes;
       sampleMinutes.value = String(savedInterval);
-      showSchedule();
+      updateSaveIntervalButton();
       announce(stationMessage, "Intervalo guardado en MAUP.");
     } catch {
       if (signal.aborted) return;
@@ -180,7 +175,7 @@ function bindMaupSettings(client) {
     reloadStation.hidden = true;
     announce(monitorMessage, "");
     announce(stationMessage, "");
-    showSchedule();
+    updateSaveIntervalButton();
   }
 
   function open() {
