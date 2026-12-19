@@ -1867,6 +1867,9 @@ function setOb(pid, idx, key, val) {
   if (key === 'identificacion' && val === 'AUDITIVO') {
     ob.comportamiento = 'Vocalizando';
   }
+  if (key === 'comportamiento' && val === 'Vocalizando') {
+    ob.identificacion = 'AUDITIVO';
+  }
   if (key === 'comportamiento' && val === 'Vuelo') {
     ob.altForrajeo = 'Estrato_aereo';
   }
