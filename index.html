@@ -2112,16 +2112,37 @@ function getEquipo() {
   const vals=[]; document.querySelectorAll('[data-eqid]').forEach(inp=>{ if(inp.value) vals.push(inp.value); });
   return vals.join(' / ');
 }
-function meta() {
+function excelMonitoringHours(puntos) {
+  const registrados = puntos.filter(p => p.horaInicio || p.horaFin);
+  const conFecha = registrados.every(p => Number.isFinite(p.countStartAt));
+
+  function horasOrdenadas(campo) {
+    return registrados.filter(p => p[campo]).map(p => {
+      const hora = withTimeSeconds(p[campo]);
+      if (!conFecha) return { hora, dia: 0 };
+      const fecha = new Date(p.countStartAt);
+      if (campo === 'horaFin' && hora < withTimeSeconds(p.horaInicio)) fecha.setDate(fecha.getDate() + 1);
+      return { hora, dia: fecha.setHours(0, 0, 0, 0) };
+    }).sort((a, b) => a.dia - b.dia || a.hora.localeCompare(b.hora));
+  }
+
+  return {
+    inicio: horasOrdenadas('horaInicio')[0]?.hora.slice(0, 5) ?? '',
+    fin: horasOrdenadas('horaFin').at(-1)?.hora.slice(0, 5) ?? '',
+  };
+}
+
+function meta(puntos) {
   const r=state.selectedRuta;
+  const { inicio, fin } = excelMonitoringHours(puntos);
   const mon=gv('monitor1')+(gv('monitor2')?' / '+gv('monitor2'):'');
   return [
     ['MAUP — Monitoreo de Aves Urbanas del Perú'],[' '],
     ['Nombre del monitor:',mon,'','','','','Precipitación (%):',gv('precipitacion'),'','Temperatura (°C):',gv('temperatura')],
     ['Nombres del equipo:',getEquipo(),'','','Ciudad:','Arequipa','Nubosidad (%):',gv('nubosidad')],
     ['Nombre localidad:',r?.localidad || r?.zona || '','','','Fecha:',gv('fecha'),'Vel. Viento (km/h):',gv('velviento')],
-    ['Tipo de hábitat:',r?r.zona:'','','','Hora inicio:','(ver tabla)','Humedad (%):',gv('humedad')],
-    ['Tipo de censo:',r?r.tipo==='PC'?'Punto de conteo':'Transecto':'','','','Hora final:','(ver tabla)','Viento:',gv('viento')],
+    ['Tipo de hábitat:',r?r.zona:'','','','Hora inicio:',inicio,'Humedad (%):',gv('humedad')],
+    ['Tipo de censo:',r?r.tipo==='PC'?'Punto de conteo':'Transecto':'','','','Hora final:',fin,'Viento:',gv('viento')],
     [' '],
   ];
 }
@@ -2136,6 +2157,10 @@ function obsHeaders(isPC) {
     ['','','','','','','','','','< 25 m','25-50 m','']
   ];
 }
+function excelSpeciesCode(code) {
+  return (code || '').replace(/\s+/g, '').toUpperCase();
+}
+
 function obsRows(puntos, isPC) {
   const rows=[]; const cod=state.selectedRuta?.codLocalidad||'';
   puntos.forEach(p=>{
@@ -2143,9 +2168,11 @@ function obsRows(puntos, isPC) {
     const fin = (p.horaFin || '').slice(0, 5);
     for (const ob of p.obs.filter(hasObservationSpecies)) {
       const altura = (ob.altForrajeo === 'Aereo' ? 'Estrato_aereo' : ob.altForrajeo || '').toUpperCase();
+      const registro = [cod,p.codigo,inicio,fin,excelSpeciesCode(ob.especie),ob.identificacion,
+        (ob.comportamiento || '').trim().slice(0, 3).toUpperCase(),altura,ob.distObs];
       rows.push(isPC
-        ? [cod,p.codigo,inicio,fin,ob.especie,ob.identificacion,ob.comportamiento,altura,ob.distObs,ob.c1_25,ob.c1_50,ob.c2_25,ob.c2_50,ob.asist||'']
-        : [cod,p.codigo,inicio,fin,ob.especie,ob.identificacion,ob.comportamiento,altura,ob.distObs,ob.tr_25,ob.tr_50,ob.asist||'']);
+        ? [...registro,ob.c1_25,ob.c1_50,ob.c2_25,ob.c2_50,ob.asist||'']
+        : [...registro,ob.tr_25,ob.tr_50,ob.asist||'']);
     }
   });
   return rows;
@@ -2158,19 +2185,18 @@ function presRows(puntos) {
 function exportExcel() {
   if (!state.selectedRuta) { alert('Selecciona una ruta antes de exportar.'); return; }
   const wb=XLSX.utils.book_new();
-  const m=meta();
   const pcP=state.puntos.filter(p=>p.tipo==='PC');
   const trP=state.puntos.filter(p=>p.tipo==='TR');
   const presH=[['Localidad (Código)','Código PC/Transecto','# Personas','# Automóviles','# Gatos','# Perros','Presencia de nidos','Fenología']];
 
   if (pcP.length) {
-    const ws=XLSX.utils.aoa_to_sheet([...m,...obsHeaders(true),...obsRows(pcP,true),[],['PRESIÓN ANTRÓPICA'], ...presH,...presRows(pcP)]);
+    const ws=XLSX.utils.aoa_to_sheet([...meta(pcP),...obsHeaders(true),...obsRows(pcP,true),[],['PRESIÓN ANTRÓPICA'], ...presH,...presRows(pcP)]);
     ws['!cols']=[15,22,10,10,14,12,18,16,12,10,10,10,10,12].map(w=>({wch:w}));
     ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:12}}];
     XLSX.utils.book_append_sheet(wb,ws,'PC - Puntos de Conteo');
   }
   if (trP.length) {
-    const ws=XLSX.utils.aoa_to_sheet([...m,...obsHeaders(false),...obsRows(trP,false),[],['PRESIÓN ANTRÓPICA'], ...presH,...presRows(trP)]);
+    const ws=XLSX.utils.aoa_to_sheet([...meta(trP),...obsHeaders(false),...obsRows(trP,false),[],['PRESIÓN ANTRÓPICA'], ...presH,...presRows(trP)]);
     ws['!cols']=[15,22,10,10,14,12,18,16,12,10,10,12].map(w=>({wch:w}));
     ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:11}}];
     XLSX.utils.book_append_sheet(wb,ws,'TR - Transectos');
@@ -2178,13 +2204,13 @@ function exportExcel() {
   if (state.nidos.length) {
     const ws=XLSX.utils.aoa_to_sheet([['REGISTRO DE NIDOS — MAUP'],[' '],
       ['Punto/Transecto','Especie','UTM Este (m)','UTM Norte (m)','Zona UTM','Notas'],
-      ...state.nidos.map(n=>[n.punto,n.especie,n.este,n.norte,n.zona,n.notas])]);
+      ...state.nidos.map(n=>[n.punto,excelSpeciesCode(n.especie),n.este,n.norte,n.zona,n.notas])]);
     ws['!cols']=[{wch:22},{wch:16},{wch:16},{wch:16},{wch:10},{wch:30}];
     ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:5}}];
     XLSX.utils.book_append_sheet(wb,ws,'Nidos');
   }
   const wsE=XLSX.utils.aoa_to_sheet([['LISTA DE ESPECIES — MAUP Arequipa'],[' '],
-    ['Código','Nombre científico','Nombre español'],...ESPECIES.map(e=>[e[0],e[1],e[2]])]);
+    ['Código','Nombre científico','Nombre español'],...ESPECIES.map(([codigo, cientifico, comun])=>[excelSpeciesCode(codigo),cientifico,comun])]);
   wsE['!cols']=[{wch:12},{wch:30},{wch:30}];
   wsE['!merges']=[{s:{r:0,c:0},e:{r:0,c:2}}];
   XLSX.utils.book_append_sheet(wb,wsE,'Referencia Especies');
