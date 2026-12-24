@@ -1,0 +1,36 @@
+.shell { width: min(100% - 36px, 1120px); }
+.hero h1 { font-size: clamp(29px, 5vw, 48px); }
+.selector-card { display: flex; align-items: end; gap: 10px; }
+.selector-card .field { flex: 1 1 230px; max-width: 420px; }
+.selector-card .pill { flex: none; margin-bottom: 8px; }
+.selector-card .pill[data-state="open"] { color: #185340; background: #dcefe3; }
+.selector-card .pill[data-state="draft"] { color: var(--muted); background: var(--soft); }
+.admin-grid { display: grid; grid-template-columns: minmax(0,2.2fr) minmax(245px,1fr); align-items: start; gap: 14px; }
+.admin-grid .card { padding: clamp(14px,2.6vw,25px); }
+.month-field { max-width: 280px; }
+.route-editor { margin-top: 10px; padding: 11px; border: 1px solid var(--line); border-radius: 10px; }
+.route-editor summary { cursor: pointer; color: var(--accent); font-weight: 730; }
+.route-editor[open] summary { margin-bottom: 8px; }
+.route-editor .field-grid { margin-top: 9px; }
+.leader-list { display: grid; gap: 8px; margin-block: 12px; }
+.leader-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; gap: 5px 8px; padding: 9px; border-radius: 9px; background: var(--soft); }
+.leader-row .field { margin: 0; }
+.leader-row .choice { grid-column: 1 / -1; }
+.leader-row .button { align-self: end; }
+#enrollment-downloads { position: sticky; top: 10px; }
+#enrollment-downloads .button { width: 100%; margin-top: 8px; }
+#enrollment-downloads .hint, #enrollment-downloads .notice, #campaign-message { margin-top: 10px; }
+#enter-admin { margin-top: 8px; }
+.campaign-actions { flex-wrap: wrap; padding-bottom: 2px; }
+
+@media(max-width: 780px) {
+  .shell { width: calc(100% - 24px); }
+  .admin-grid { grid-template-columns: minmax(0,1fr); }
+  #enrollment-downloads { position: static; grid-row: 1; }
+}
+@media(max-width: 480px) {
+  .site-header .brand { white-space: normal; line-height: 1.15; }
+  .leader-row { grid-template-columns: minmax(0,1fr); }
+  .leader-row .choice { grid-column: auto; }
+  .leader-row .button { justify-self: start; }
+}

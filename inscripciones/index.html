@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Inscripciones · MAUP Arequipa</title>
+  <link rel="icon" href="../PAU_logo.png">
+  <link rel="stylesheet" href="inscripciones.css">
+  <script src="../admin/auth-config.js?v=activo"></script>
+  <script type="module" src="inscripciones.js"></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="brand" href="../"><img src="../PAU_logo.png" width="42" height="42" alt="">MAUP Arequipa</a>
+    <a class="button ghost" href="../">Volver a MAUP</a>
+  </header>
+  <main class="shell">
+    <header class="hero">
+      <h1>Inscripciones MAUP</h1>
+      <p id="campaign-month" class="edition" hidden></p>
+      <p>Participa en el Monitoreo de Aves Urbanas del Perú en Arequipa. Revisa las rutas, elige tu recorrido e inscríbete para la próxima jornada.</p>
+    </header>
+    <p id="load-status" class="card notice" role="status">Consultando las inscripciones…</p>
+    <button id="retry-campaign" class="button ghost" type="button" hidden>Reintentar</button>
+    <form id="enrollment" method="post" novalidate hidden>
+      <nav id="enrollment-progress" aria-label="Progreso de la inscripción"></nav>
+      <section class="card" data-step="personal" aria-labelledby="personal-title">
+        <h2 id="personal-title" tabindex="-1">Datos de inscripción</h2>
+        <div class="field-grid">
+          <label class="field">Nombre y apellidos<input name="full_name" autocomplete="name" maxlength="120" minlength="2" required></label>
+          <label class="field">DNI<input name="dni" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" aria-describedby="dni-help" required><small id="dni-help">Para tramitar permisos de ingreso cuando corresponda.</small></label>
+          <label class="field">Número de teléfono<input type="tel" name="phone" autocomplete="tel" maxlength="24" required></label>
+          <label class="field">¿Ya eres voluntario?<select id="affiliation" name="affiliation" required></select></label>
+        </div>
+        <details class="privacy" open>
+          <summary>Aviso de privacidad</summary>
+          <p id="privacy-notice"></p>
+          <p>Si la persona participante es menor de 14 años, su madre, padre o representante autorizado debe gestionar su participación con el equipo del MAUP.</p>
+        </details>
+        <label class="choice"><input type="checkbox" name="privacy_accepted" required> He leído el aviso y autorizo el uso de estos datos para gestionar la inscripción.</label>
+        <label class="choice"><input type="checkbox" name="consent_authorized" required> Confirmo que puedo dar este consentimiento o soy la persona autorizada para hacerlo.</label>
+        <fieldset class="question">
+          <legend>¿Aceptas participar en la encuesta sobre naturaleza urbana?</legend>
+          <p class="hint">Es voluntaria y se guarda sin asociarla a tus datos de inscripción.</p>
+          <label class="choice"><input type="radio" name="survey" value="si" required> Sí</label>
+          <label class="choice"><input type="radio" name="survey" value="no"> No</label>
+          <label class="choice"><input type="radio" name="survey" value="ya"> Ya llené la encuesta</label>
+        </fieldset>
+      </section>
+      <section class="card" data-step="survey" aria-labelledby="survey-title" hidden>
+        <h2 id="survey-title" tabindex="-1">Encuesta sobre naturaleza urbana</h2>
+        <p class="hint">Las respuestas se usarán con fines de investigación y educación. Evita escribir nombres completos o datos de contacto.</p>
+        <div id="survey-fields"></div>
+      </section>
+      <section class="card" data-step="route" aria-labelledby="route-title" hidden>
+        <h2 id="route-title" tabindex="-1">Rutas y horarios</h2>
+        <p class="hint">Elige una ruta y llega unos minutos antes de la hora de inicio. Lleva agua, sombrero, protector solar, ropa cómoda y una libreta de campo.</p>
+        <fieldset>
+          <legend>Ruta a la que asistirás</legend>
+          <div id="route-options" class="route-grid"></div>
+        </fieldset>
+      </section>
+      <section class="card" data-step="training" aria-labelledby="training-title" hidden>
+        <h2 id="training-title" tabindex="-1">Capacitación y envío</h2>
+        <p class="hint">La capacitación está dirigida a voluntarios nuevos.</p>
+        <p id="training-schedule" class="notice"></p>
+        <label class="field">Asistencia a la capacitación<select id="training" name="training" required></select></label>
+        <label class="field">Comentarios<textarea name="comment" rows="3" maxlength="1500" required></textarea><small>Si no tienes comentarios, escribe «Sin comentarios».</small></label>
+      </section>
+      <p id="form-status" class="notice" role="status" hidden></p>
+      <div class="actions">
+        <button class="button ghost" id="back-step" type="button" hidden>Anterior</button>
+        <button class="button primary" id="next-step" type="button">Continuar</button>
+        <button class="button primary" id="submit-enrollment" type="submit" hidden>Enviar inscripción</button>
+      </div>
+    </form>
+    <section id="receipt" class="card" hidden aria-labelledby="receipt-title">
+      <h2 id="receipt-title" tabindex="-1">Inscripción recibida</h2>
+      <p>Gracias por participar en el MAUP Arequipa.</p>
+      <a class="button ghost" href="../">Volver a MAUP</a>
+    </section>
+    <noscript><p class="card">Activa JavaScript para usar las inscripciones.</p></noscript>
+  </main>
+</body>
+</html>

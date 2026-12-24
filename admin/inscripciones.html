@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self'; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Administrar inscripciones · MAUP</title>
+  <link rel="icon" href="../PAU_logo.png">
+  <link rel="stylesheet" href="../inscripciones/inscripciones.css">
+  <link rel="stylesheet" href="inscripciones-admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.102.0/dist/umd/supabase.js" integrity="sha384-poKfwTwdwtKSNytBl3naRZbL6oWsW0sXebHBBcIdv25HCh9elYfWO0B7QjfL8yZq" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous" defer></script>
+  <script src="auth-config.js?v=activo"></script>
+  <script type="module" src="inscripciones-admin.js"></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="brand" href="./"><img src="../PAU_logo.png" width="42" height="42" alt="">Administración de MAUP</a>
+    <a class="button ghost" href="../inscripciones/">Ver formulario público</a>
+  </header>
+  <main class="shell">
+    <header class="hero">
+      <h1>Administrar inscripciones</h1>
+      <p>Prepara las convocatorias mensuales, habilita el formulario y descarga los inscritos.</p>
+    </header>
+    <section class="card" id="access-status" aria-live="polite">
+      <p id="access-message">Verificando acceso…</p>
+      <a class="button ghost" href="./" id="enter-admin" hidden>Entrar a Administración</a>
+    </section>
+    <div id="management" hidden>
+      <section class="card selector-card">
+        <label class="field">Convocatoria<select id="campaign-picker"></select></label>
+        <span class="pill" id="campaign-status"></span>
+      </section>
+      <div class="admin-grid">
+        <form id="campaign-form" method="post" novalidate>
+          <section class="card" aria-labelledby="setup-title">
+            <h2 id="setup-title">Convocatoria</h2>
+            <label class="field month-field">Mes de la convocatoria<input name="month" type="month" placeholder="AAAA-MM" required></label>
+            <label class="field">Aviso de privacidad<textarea name="privacy_notice" rows="4" maxlength="4000" required></textarea><small>Incluye el responsable, el contacto para ejercer derechos y el plazo de conservación de los datos.</small></label>
+          </section>
+          <section class="card" aria-labelledby="routes-title">
+            <h2 id="routes-title">Rutas y responsables</h2>
+            <p class="hint">Elige responsables del catálogo de monitores. Marca un teléfono como público únicamente cuando su titular haya autorizado compartirlo.</p>
+            <div id="route-editors"></div>
+          </section>
+          <section class="card" aria-labelledby="training-title">
+            <h2 id="training-title">Capacitación</h2>
+            <div class="field-grid" id="training-editor"></div>
+          </section>
+          <div class="actions campaign-actions">
+            <button type="submit" class="button ghost" id="save-campaign">Guardar borrador</button>
+            <button type="button" class="button primary" id="open-campaign">Abrir inscripciones</button>
+            <button type="button" class="button ghost" id="close-campaign" hidden>Cerrar inscripciones</button>
+          </div>
+          <p id="campaign-message" class="notice" role="status" hidden></p>
+        </form>
+        <section id="enrollment-downloads" class="card" aria-labelledby="exports-title" hidden>
+          <h2 id="exports-title">Descargas</h2>
+          <p id="registration-count" class="hint"></p>
+          <label class="field">Ruta para la planilla<select id="export-route"><option value="">Todas las rutas</option></select></label>
+          <button class="button primary" type="button" id="export-registration">Descargar inscritos (.xlsx)</button>
+          <button class="button ghost" type="button" id="export-survey">Descargar encuesta (.xlsx)</button>
+          <p class="hint">Las respuestas de la encuesta se descargan por separado y no se vinculan con los inscritos.</p>
+          <p id="export-message" class="notice" role="status" hidden></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
