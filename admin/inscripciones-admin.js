@@ -11,7 +11,10 @@ const registerExport = byId("export-registration");
 const surveyExport = byId("export-survey");
 const statuses = { draft:"Borrador", open:"Inscripciones abiertas", closed:"Inscripciones cerradas" };
 const defaultRoutes = [
-  "Campus UNSA", "Vallecito", "Av. Ejército – Parque Alto Selva Alegre", "Plaza de Armas – Av. Goyeneche",
+  { name: "Campus UNSA", meeting: "Puerta de Ingenierías de la Av. Independencia" },
+  { name: "Vallecito", meeting: "Puente de Fierro (debajo del puente, por el Malecón Chili)" },
+  { name: "Av. Ejército – Parque Alto Selva Alegre", meeting: "Real Plaza, Av. Ejército" },
+  { name: "Plaza de Armas – Av. Goyeneche", meeting: "Paradero de la calle Paucarpata con la Av. Independencia" },
 ];
 const exportDate = new Intl.DateTimeFormat("es-PE", {
   dateStyle:"short", timeStyle:"medium", timeZone:"America/Lima"
@@ -131,9 +134,9 @@ function loadEditor(campaign) {
   form.elements.month.value = campaign?.month.slice(0,7) || "";
   const publishedNotice = campaigns.find(item=>item.status !== "draft" && !incompletePrivacyNotice(item.privacy_notice))?.privacy_notice;
   form.elements.privacy_notice.value = campaign?.privacy_notice || publishedNotice || defaultPrivacyNotice;
-  byId("route-editors").replaceChildren(...defaultRoutes.map((name,index)=>{
+  byId("route-editors").replaceChildren(...defaultRoutes.map(({name,meeting},index)=>{
     const saved = campaign?.routes?.find(route=>route.id===String(index+1));
-    return routeEditor(name,index,saved || {enabled:!campaign});
+    return routeEditor(name,index,campaign ? saved || {enabled:false} : {meeting});
   }));
   const training = byId("training-editor");
   training.replaceChildren();
