@@ -116,12 +116,21 @@ function routeEditor(name,index,data = {}) {
   return section;
 }
 
+const privacyContact = "[correo de contacto]";
+const privacyRetention = "[plazo de conservación]";
+const defaultPrivacyNotice = "PAU Arequipa usará tu nombre, DNI, teléfono y demás datos de inscripción para organizar el monitoreo y la capacitación, coordinar con los participantes y tramitar permisos de ingreso cuando corresponda. El equipo autorizado del PAU Arequipa puede consultar la planilla de inscripción. Tus respuestas a la encuesta voluntaria se guardan por separado, sin tu nombre, DNI ni teléfono.\n\nPuedes solicitar acceso, rectificación, eliminación u oposición al uso de tus datos escribiendo a "+privacyContact+". Conservaremos los datos de inscripción durante "+privacyRetention+".";
+
+function incompletePrivacyNotice(notice) {
+  return !notice?.trim() || notice.includes(privacyContact) || notice.includes(privacyRetention);
+}
+
 function loadEditor(campaign) {
   current = campaign;
   picker.value = campaign?.id || "";
   form.elements.month.disabled = Boolean(campaign);
   form.elements.month.value = campaign?.month.slice(0,7) || "";
-  form.elements.privacy_notice.value = campaign?.privacy_notice || "";
+  const publishedNotice = campaigns.find(item=>item.status !== "draft" && !incompletePrivacyNotice(item.privacy_notice))?.privacy_notice;
+  form.elements.privacy_notice.value = campaign?.privacy_notice || publishedNotice || defaultPrivacyNotice;
   byId("route-editors").replaceChildren(...defaultRoutes.map((name,index)=>{
     const saved = campaign?.routes?.find(route=>route.id===String(index+1));
     return routeEditor(name,index,saved || {enabled:!campaign});
@@ -171,7 +180,9 @@ function collect(state) {
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return invalid(form.elements.month,"Selecciona el mes de la convocatoria.");
   const privacy = form.elements.privacy_notice.value.trim();
   const publishing = state === "open";
-  if (publishing && !privacy) return invalid(form.elements.privacy_notice,"Completa el aviso de privacidad para abrir la inscripción.");
+  if (publishing && incompletePrivacyNotice(privacy)) {
+    return invalid(form.elements.privacy_notice,"Completa el aviso de privacidad con el correo de contacto y el plazo de conservación de datos.");
+  }
   const routes = [];
   const areas = [...byId("route-editors").querySelectorAll("[data-route-editor]")];
   for (const area of areas) {

@@ -13,7 +13,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.102.0/dist/umd/supabase.js" integrity="sha384-poKfwTwdwtKSNytBl3naRZbL6oWsW0sXebHBBcIdv25HCh9elYfWO0B7QjfL8yZq" crossorigin="anonymous" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous" defer></script>
   <script src="auth-config.js?v=activo"></script>
-  <script type="module" src="inscripciones-admin.js"></script>
+  <script type="module" src="inscripciones-admin.js?v=convocatoria"></script>
 </head>
 <body>
   <header class="site-header shell">
@@ -39,7 +39,7 @@
           <section class="card" aria-labelledby="setup-title">
             <h2 id="setup-title">Convocatoria</h2>
             <label class="field month-field">Mes de la convocatoria<input name="month" type="month" placeholder="AAAA-MM" required></label>
-            <label class="field">Aviso de privacidad<textarea name="privacy_notice" rows="4" maxlength="4000" required></textarea><small>Incluye el responsable, el contacto para ejercer derechos y el plazo de conservación de los datos.</small></label>
+            <label class="field">Aviso de privacidad<textarea name="privacy_notice" rows="6" maxlength="4000" required></textarea><small>Las convocatorias nuevas reutilizan el aviso más reciente de una convocatoria publicada. Puedes editarlo aquí.</small></label>
           </section>
           <section class="card" aria-labelledby="routes-title">
             <h2 id="routes-title">Rutas y responsables</h2>

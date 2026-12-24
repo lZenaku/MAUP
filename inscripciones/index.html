@@ -6,9 +6,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Inscripciones · MAUP Arequipa</title>
   <link rel="icon" href="../PAU_logo.png">
-  <link rel="stylesheet" href="inscripciones.css">
+  <link rel="stylesheet" href="inscripciones.css?v=convocatoria">
   <script src="../admin/auth-config.js?v=activo"></script>
-  <script type="module" src="inscripciones.js"></script>
+  <script type="module" src="inscripciones.js?v=convocatoria"></script>
 </head>
 <body>
   <header class="site-header shell">
@@ -18,9 +18,17 @@
   <main class="shell">
     <header class="hero">
       <h1>Inscripciones MAUP</h1>
-      <p id="campaign-month" class="edition" hidden></p>
-      <p>Participa en el Monitoreo de Aves Urbanas del Perú en Arequipa. Revisa las rutas, elige tu recorrido e inscríbete para la próxima jornada.</p>
     </header>
+    <section class="card campaign-intro" aria-label="Presentación del MAUP">
+      <p>El Monitoreo de Aves Urbanas del Perú (MAUP), impulsado por el PAU Perú, es un proyecto de investigación participativa orientado al seguimiento a largo plazo de las poblaciones de aves urbanas y a la evaluación de los efectos del crecimiento urbano sobre su conservación. Desde 2024, el MAUP se desarrolla en diversas ciudades del país, integrando ciencia ciudadana y trabajo colaborativo entre investigadores y comunidades locales.</p>
+      <p>En <strong>Arequipa</strong>, el monitoreo se realiza mensualmente durante dos jornadas consecutivas (dos días): una dedicada a la capacitación de nuevos voluntarios y otra al trabajo de campo en las cuatro rutas establecidas en la ciudad. El equipo del PAU Arequipa brinda acompañamiento, información y materiales necesarios para asegurar una experiencia formativa, accesible y científicamente rigurosa.</p>
+      <div id="campaign-period" class="campaign-period" hidden>
+        <h2 id="campaign-month"></h2>
+        <p><span aria-hidden="true">📅</span> <span id="campaign-dates"></span></p>
+      </div>
+      <p><strong>Completa la información solicitada, revisa atentamente los detalles de cada ruta y selecciona el día y recorrido de acuerdo con tu disponibilidad.</strong></p>
+      <p>Si deseas contribuir activamente al conocimiento y conservación de las aves urbanas, te invitamos a sumarte como voluntari@ del PAU Arequipa.<br>¡Te esperamos!</p>
+    </section>
     <p id="load-status" class="card notice" role="status">Consultando las inscripciones…</p>
     <button id="retry-campaign" class="button ghost" type="button" hidden>Reintentar</button>
     <form id="enrollment" method="post" novalidate hidden>

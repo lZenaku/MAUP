@@ -147,10 +147,27 @@ function showStep(id, focus = true) {
   }
 }
 
+function showCampaignPeriod(campaign) {
+  const month = campaign.month.slice(0,7);
+  const label = monthLabel(campaign.month).replace(" de "," ");
+  byId("campaign-month").textContent = "MAUP – "+label[0].toLocaleUpperCase("es-PE")+label.slice(1);
+
+  const dates = [...new Set([campaign.training.date,...campaign.routes.map(route=>route.date)])].sort();
+  const labels = dates.map(date=>{
+    const day = dayLabel(date).replace(",","");
+    if (date.slice(0,7) === month) return day.split(" de ")[0];
+    return date.slice(0,4) === month.slice(0,4) ? day : day+" de "+date.slice(0,4);
+  });
+  const days = new Intl.ListFormat("es-PE",{type:"conjunction"}).format(labels);
+  byId("campaign-dates").textContent = days[0].toLocaleUpperCase("es-PE")+days.slice(1);
+  byId("campaign-period").hidden = false;
+}
+
 async function loadCampaign() {
   retry.hidden = true;
   loadStatus.hidden = false;
   form.hidden = true;
+  byId("campaign-period").hidden = true;
   loadStatus.textContent = "Consultando las inscripciones…";
   try {
     campaign = await rpc("maup_open_enrollment",{});
@@ -159,12 +176,11 @@ async function loadCampaign() {
       return;
     }
     submission = crypto.randomUUID();
-    byId("campaign-month").textContent = monthLabel(campaign.month);
-    byId("campaign-month").hidden = false;
     byId("privacy-notice").textContent = campaign.privacy_notice;
     const training = campaign.training;
     byId("training-schedule").textContent = dayLabel(training.date)+" · "+training.start+"–"+training.end+" · "+training.place;
     renderRoutes(campaign.routes);
+    showCampaignPeriod(campaign);
     loadStatus.hidden = true;
     form.hidden = false;
     showStep("personal",false);
