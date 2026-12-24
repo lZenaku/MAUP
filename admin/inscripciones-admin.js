@@ -6,15 +6,34 @@ const form = byId("campaign-form");
 const routeFilter = byId("export-route");
 const openButton = byId("open-campaign");
 const closeButton = byId("close-campaign");
+const deleteButton = byId("delete-campaign");
 const saveButton = byId("save-campaign");
 const registerExport = byId("export-registration");
 const surveyExport = byId("export-survey");
 const statuses = { draft:"Borrador", open:"Inscripciones abiertas", closed:"Inscripciones cerradas" };
 const defaultRoutes = [
-  { name: "Campus UNSA", meeting: "Puerta de Ingenierías de la Av. Independencia", start: "06:30", end: "09:45" },
-  { name: "Vallecito", meeting: "Puente de Fierro (debajo del puente, por el Malecón Chili)" },
-  { name: "Av. Ejército – Parque Alto Selva Alegre", meeting: "Real Plaza, Av. Ejército" },
-  { name: "Plaza de Armas – Av. Goyeneche", meeting: "Paradero de la calle Paucarpata con la Av. Independencia" },
+  {
+    name: "Campus UNSA",
+    meeting: "Puerta de Ingenierías de la Av. Independencia",
+    start: "06:30",
+    end: "09:45",
+    description: "Empezamos en el área de Ingenierías y recorremos diferentes facultades. Luego nos trasladamos al área de Biomédicas (Av. Alcides Carrión).",
+  },
+  {
+    name: "Vallecito",
+    meeting: "Puente de Fierro (debajo del puente, por el Malecón Chili)",
+    description: "Empezamos debajo del Puente de Fierro y seguimos el río Chili hasta el Malecón Bolognesi, frente a Plaza Vea.",
+  },
+  {
+    name: "Av. Ejército – Parque Alto Selva Alegre",
+    meeting: "Real Plaza, Av. Ejército",
+    description: "Recorremos la Av. Ejército, cruzamos el Puente Grau y seguimos hasta el Parque Alto Selva Alegre.",
+  },
+  {
+    name: "Plaza de Armas – Av. Goyeneche",
+    meeting: "Paradero de la calle Paucarpata con la Av. Independencia",
+    description: "Empezamos en la Av. Goyeneche, a la altura de la calle Mollendo, y seguimos hasta la calle Moquegua. Desde allí nos desplazamos a la Plaza de Armas de Arequipa.",
+  },
 ];
 const defaultTraining = {
   start: "09:45",
@@ -165,6 +184,7 @@ function loadEditor(campaign) {
   saveButton.textContent = state === "draft" ? "Guardar borrador" : "Guardar cambios";
   openButton.hidden = state === "open";
   closeButton.hidden = state !== "open";
+  deleteButton.hidden = !campaign;
   byId("enrollment-downloads").hidden = !campaign;
   routeFilter.replaceChildren(new Option("Todas las rutas",""));
   if (campaign) {
@@ -248,12 +268,17 @@ function collect(state) {
   return { month:month+"-01", status:state, privacy_notice:privacy, routes, training };
 }
 
+function syncActionButtons() {
+  picker.disabled = saveButton.disabled = openButton.disabled = closeButton.disabled = saving;
+  deleteButton.disabled = registerExport.disabled = surveyExport.disabled = saving || downloading;
+}
+
 async function saveCampaign(state, closing = false) {
   if (saving) return;
   const payload = closing ? {status:"closed"} : collect(state);
   if (!payload) return;
   saving = true;
-  picker.disabled = saveButton.disabled = openButton.disabled = closeButton.disabled = true;
+  syncActionButtons();
   status("campaign-message","Guardando convocatoria…");
   try {
     const query = client.from("maup_enrollment_campaigns");
@@ -279,7 +304,36 @@ async function saveCampaign(state, closing = false) {
     status("campaign-message",text,true);
   } finally {
     saving = false;
-    picker.disabled = saveButton.disabled = openButton.disabled = closeButton.disabled = false;
+    syncActionButtons();
+  }
+}
+
+async function deleteCampaign() {
+  if (!current || saving || downloading) return;
+  const campaign = current;
+  const month = monthLabel(campaign.month);
+  if (!confirm("¿Eliminar la convocatoria de "+month+"? También se eliminarán sus inscripciones y respuestas a la encuesta. Esta acción es definitiva.")) return;
+
+  saving = true;
+  syncActionButtons();
+  status("campaign-message","Eliminando convocatoria…");
+  try {
+    const {data,error} = await client.from("maup_enrollment_campaigns").delete()
+      .eq("id",campaign.id).eq("updated_at",campaign.updated_at).select("id").maybeSingle();
+    if (error) throw error;
+    if (!data) {
+      status("campaign-message","La convocatoria cambió o ya fue eliminada en otra sesión. Recarga la página para actualizar la lista.",true);
+      return;
+    }
+    campaigns = campaigns.filter(item=>item.id!==campaign.id);
+    renderPicker();
+    loadEditor(campaigns.find(item=>item.status==="open") || campaigns[0] || null);
+    status("campaign-message","Convocatoria de "+month+" eliminada.");
+  } catch {
+    status("campaign-message","No se pudo eliminar la convocatoria. Vuelve a intentar.",true);
+  } finally {
+    saving = false;
+    syncActionButtons();
   }
 }
 
@@ -314,11 +368,11 @@ async function allRows(campaign, survey, route) {
 }
 
 async function download(survey) {
-  if (!current || downloading) return;
+  if (!current || saving || downloading) return;
   const campaign = current;
   const route = survey ? "" : routeFilter.value;
   downloading = true;
-  registerExport.disabled = surveyExport.disabled = true;
+  syncActionButtons();
   status("export-message","Preparando archivo…");
   try {
     if (!window.XLSX) throw new Error("Excel no disponible");
@@ -340,7 +394,7 @@ async function download(survey) {
     status("export-message","No se pudo descargar el archivo. Vuelve a intentar.",true);
   } finally {
     downloading = false;
-    registerExport.disabled = surveyExport.disabled = false;
+    syncActionButtons();
   }
 }
 
@@ -359,6 +413,7 @@ openButton.addEventListener("click",()=>saveCampaign("open"));
 closeButton.addEventListener("click",()=>{
   if (confirm("¿Cerrar las inscripciones de esta convocatoria?")) saveCampaign("closed",true);
 });
+deleteButton.addEventListener("click",deleteCampaign);
 picker.addEventListener("change",()=>loadEditor(campaigns.find(c=>c.id===picker.value) || null));
 registerExport.addEventListener("click",()=>download(false));
 surveyExport.addEventListener("click",()=>download(true));

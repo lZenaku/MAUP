@@ -9,11 +9,11 @@
   <title>Administrar inscripciones · MAUP</title>
   <link rel="icon" href="../PAU_logo.png">
   <link rel="stylesheet" href="../inscripciones/inscripciones.css">
-  <link rel="stylesheet" href="inscripciones-admin.css">
+  <link rel="stylesheet" href="inscripciones-admin.css?v=convocatorias">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.102.0/dist/umd/supabase.js" integrity="sha384-poKfwTwdwtKSNytBl3naRZbL6oWsW0sXebHBBcIdv25HCh9elYfWO0B7QjfL8yZq" crossorigin="anonymous" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous" defer></script>
   <script src="auth-config.js?v=activo"></script>
-  <script type="module" src="inscripciones-admin.js?v=horarios"></script>
+  <script type="module" src="inscripciones-admin.js?v=convocatorias"></script>
 </head>
 <body>
   <header class="site-header shell">
@@ -54,6 +54,7 @@
             <button type="submit" class="button ghost" id="save-campaign">Guardar borrador</button>
             <button type="button" class="button primary" id="open-campaign">Abrir inscripciones</button>
             <button type="button" class="button ghost" id="close-campaign" hidden>Cerrar inscripciones</button>
+            <button type="button" class="button ghost" id="delete-campaign" hidden>Eliminar convocatoria</button>
           </div>
           <p id="campaign-message" class="notice" role="status" hidden></p>
         </form>

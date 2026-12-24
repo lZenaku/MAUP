@@ -22,6 +22,7 @@
 #enrollment-downloads .hint, #enrollment-downloads .notice, #campaign-message { margin-top: 10px; }
 #enter-admin { margin-top: 8px; }
 .campaign-actions { flex-wrap: wrap; padding-bottom: 2px; }
+#delete-campaign { color: var(--error); border-color: currentColor; }
 
 @media(max-width: 780px) {
   .shell { width: calc(100% - 24px); }
