@@ -11,11 +11,16 @@ const registerExport = byId("export-registration");
 const surveyExport = byId("export-survey");
 const statuses = { draft:"Borrador", open:"Inscripciones abiertas", closed:"Inscripciones cerradas" };
 const defaultRoutes = [
-  { name: "Campus UNSA", meeting: "Puerta de Ingenierías de la Av. Independencia" },
+  { name: "Campus UNSA", meeting: "Puerta de Ingenierías de la Av. Independencia", start: "06:30", end: "09:45" },
   { name: "Vallecito", meeting: "Puente de Fierro (debajo del puente, por el Malecón Chili)" },
   { name: "Av. Ejército – Parque Alto Selva Alegre", meeting: "Real Plaza, Av. Ejército" },
   { name: "Plaza de Armas – Av. Goyeneche", meeting: "Paradero de la calle Paucarpata con la Av. Independencia" },
 ];
+const defaultTraining = {
+  start: "09:45",
+  end: "11:00",
+  place: "Escuela de Biología, área de biomédicas de la UNSA (Av. Daniel Alcides Carrión)",
+};
 const exportDate = new Intl.DateTimeFormat("es-PE", {
   dateStyle:"short", timeStyle:"medium", timeZone:"America/Lima"
 });
@@ -134,14 +139,27 @@ function loadEditor(campaign) {
   form.elements.month.value = campaign?.month.slice(0,7) || "";
   const publishedNotice = campaigns.find(item=>item.status !== "draft" && !incompletePrivacyNotice(item.privacy_notice))?.privacy_notice;
   form.elements.privacy_notice.value = campaign?.privacy_notice || publishedNotice || defaultPrivacyNotice;
-  byId("route-editors").replaceChildren(...defaultRoutes.map(({name,meeting},index)=>{
-    const saved = campaign?.routes?.find(route=>route.id===String(index+1));
-    return routeEditor(name,index,campaign ? saved || {enabled:false} : {meeting});
+  const routeEditors = byId("route-editors");
+  routeEditors.replaceChildren(...defaultRoutes.map((route,index)=>{
+    const saved = campaign?.routes?.find(item=>item.id===String(index+1));
+    const data = campaign ? saved || {enabled:false} : route;
+    return routeEditor(route.name,index,data);
   }));
   const training = byId("training-editor");
   training.replaceChildren();
-  slot(training,campaign?.training || {},"place","Lugar de capacitación");
+  slot(training,campaign?.training ?? defaultTraining,"place","Lugar de capacitación");
   const state = campaign?.status || "draft";
+  if (state === "draft") {
+    const campusDate = get(routeEditors.firstElementChild,"date");
+    const trainingDate = get(training,"date");
+    let previousCampusDate = campusDate.value;
+    campusDate.addEventListener("change",()=>{
+      if (!trainingDate.value || trainingDate.value === previousCampusDate) {
+        trainingDate.value = campusDate.value;
+      }
+      previousCampusDate = campusDate.value;
+    });
+  }
   byId("campaign-status").textContent = statuses[state];
   byId("campaign-status").dataset.state = state;
   saveButton.textContent = state === "draft" ? "Guardar borrador" : "Guardar cambios";
