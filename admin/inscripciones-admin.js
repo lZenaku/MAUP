@@ -22,16 +22,22 @@ const defaultRoutes = [
   {
     name: "Vallecito",
     meeting: "Puente de Fierro (debajo del puente, por el Malecón Chili)",
+    start: "06:00",
+    end: "09:30",
     description: "Empezamos debajo del Puente de Fierro y seguimos el río Chili hasta el Malecón Bolognesi, frente a Plaza Vea.",
   },
   {
     name: "Av. Ejército – Parque Alto Selva Alegre",
     meeting: "Real Plaza, Av. Ejército",
+    start: "06:00",
+    end: "09:30",
     description: "Recorremos la Av. Ejército, cruzamos el Puente Grau y seguimos hasta el Parque Alto Selva Alegre.",
   },
   {
     name: "Plaza de Armas – Av. Goyeneche",
     meeting: "Paradero de la calle Paucarpata con la Av. Independencia",
+    start: "06:00",
+    end: "09:30",
     description: "Empezamos en la Av. Goyeneche, a la altura de la calle Mollendo, y seguimos hasta la calle Moquegua. Desde allí nos desplazamos a la Plaza de Armas de Arequipa.",
   },
 ];
