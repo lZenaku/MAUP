@@ -137,7 +137,18 @@ button:disabled { opacity: .66; cursor: default; }
 .dashboard .panel h2 { margin-bottom: 8px; font-size: clamp(22px, 2.8vw, 29px); line-height: 1.2; letter-spacing: -.025em; }
 .dashboard .panel .intro { margin-bottom: 17px; }
 .password-panel { max-width: 500px; margin-bottom: 18px; }
-.google-sign-in { display: block; margin-top: 10px; }
+.google-sign-in {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 10px;
+  border-color: #5a5b5d;
+  background: #3c3d3f;
+  color: #fff;
+}
+.google-sign-in:hover:not(:disabled) { background: #4a4b4d; }
+.google-sign-in img { flex: none; object-fit: contain; }
 .google-account { max-width: 500px; margin-bottom: 18px; }
 .google-account summary { cursor: pointer; font-weight: 700; }
 .google-account .intro { margin-top: 12px; overflow-wrap: anywhere; }

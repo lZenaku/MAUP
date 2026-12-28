@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Administración · MAUP</title>
   <link rel="icon" href="../PAU_logo.png">
-  <link rel="stylesheet" href="admin.css?v=google">
+  <link rel="stylesheet" href="admin.css?v=google-logo">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.102.0/dist/umd/supabase.js" integrity="sha384-poKfwTwdwtKSNytBl3naRZbL6oWsW0sXebHBBcIdv25HCh9elYfWO0B7QjfL8yZq" crossorigin="anonymous"></script>
   <script defer src="auth-config.js?v=activo"></script>
   <script defer src="zenaida.js"></script>
@@ -42,7 +42,10 @@
               <label for="password">Contraseña</label>
               <input id="password" name="password" type="password" autocomplete="current-password" required>
               <button class="primary" type="submit">Iniciar sesión</button>
-              <button class="secondary google-sign-in" id="google-sign-in" type="button">Entrar con Google</button>
+              <button class="google-sign-in" id="google-sign-in" type="button">
+                <img src="google-g.png" width="18" height="18" alt="">
+                <span>Entrar con Google</span>
+              </button>
             </fieldset>
           </form>
           <p id="login-message" class="message" role="status" hidden></p>
